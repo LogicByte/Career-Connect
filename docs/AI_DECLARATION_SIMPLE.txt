@@ -1,0 +1,51 @@
+============================================================
+           AI USAGE DECLARATION
+============================================================
+
+Name: Suvro Singha
+Student ID: 22101341
+Project: CareerConnect
+Course/Assignment: CSE 391
+Date: 2026-12-21
+
+------------------------------------------------------------
+1. AI TOOLS USED
+------------------------------------------------------------
+[x] GitHub Copilot
+[x] Chatgpt
+
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE
+------------------------------------------------------------
+[x] Minor help with understanding and debugging
+[x] help with front-end styling and layout
+
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+GitHub Copilot provided minor assistance with occasional
+explanations and debugging suggestions while I worked on this
+project. I also received minor help with front-end styling and
+layout. I completed the project independently and reviewed and
+tested the final implementation myself.
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+There were no major AI-assisted sections. AI was used only for
+small explanations, minor debugging help, and minor front-end
+styling and layout suggestions.
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate.
+- I understand and can explain my project.
+- I take full responsibility for my submission.
+
+Signature: Suvro Singha
+Date: 21 December 2026
+============================================================

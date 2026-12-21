@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerConnect — Wireframes & Schema</title>
+<style>
+:root{--paper:#F7F4ED;--card:#fff;--ink:#10162A;--ink2:#41506F;--ink3:#7A879F;--line:#C9CFDB;--line2:#98A3B8;
+--blue:#1E4FD8;--cyan:#0E7490;--violet:#6D3FD4;--magenta:#C81E63;--amber:#A66300;--acid:#4C7A0B;--red:#C42B2B;--teal:#0F766E;
+--ph:#DFE4EE;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);
+background-image:linear-gradient(rgba(30,79,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,79,216,.045) 1px,transparent 1px);background-size:26px 26px}
+*{scrollbar-width:thin;scrollbar-color:var(--blue) var(--paper)}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#EDE8DD;border:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:var(--blue);border:2px solid #EDE8DD;border-radius:7px}
+::-webkit-scrollbar-thumb:hover{background:var(--cyan)}
+header{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+padding:10px 18px;background:rgba(247,244,237,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+header b{font-size:16px;letter-spacing:-.02em}
+header .v{font:600 10px var(--mono);letter-spacing:.1em;border:1px solid var(--line2);padding:2px 6px;border-radius:4px;color:var(--ink2)}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:5px 9px;border-radius:6px;border:1px solid transparent}
+nav a:hover{background:#fff;border-color:var(--line2);color:var(--blue)}
+button{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 13px;border-radius:7px;
+border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button.p{background:var(--blue);color:#fff;border-color:var(--blue)}button.p:hover{background:var(--cyan);color:#fff}
+main{max-width:1400px;margin:0 auto;padding:22px 18px 70px}
+section{scroll-margin-top:74px;margin-bottom:26px}
+.sheet{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 10px 26px -18px rgba(16,22,42,.5)}
+.sh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 16px;border-bottom:1.5px solid var(--ink);
+background:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--blue)) 13%,#fff),#fff 72%)}
+.sh .n{font:700 11px var(--mono);color:#fff;background:var(--c,var(--blue));padding:4px 8px;border-radius:5px}
+.sh h2{margin:0;font-size:17px;letter-spacing:-.02em;flex:1;min-width:180px}
+.sh .m{font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line2);padding:3px 7px;border-radius:5px}
+.pad{padding:16px}
+.scroll{overflow-x:auto;padding:14px;background:#FCFBF7}
+.scroll svg{display:block;min-width:1000px;width:100%;height:auto}
+h1{font-size:clamp(32px,6vw,60px);line-height:1;letter-spacing:-.04em;margin:8px 0 6px}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{color:var(--ink2);max-width:74ch;margin:0 0 16px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff}
+.tb div{padding:11px 13px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb dt{margin:0 0 4px;font:600 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.tb dd{margin:0;font-weight:600;font-size:13.5px}
+.tb dd small{display:block;font:400 10.5px var(--mono);color:var(--ink3)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:#F1EEE6;font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+td.m{font:500 11px var(--mono);color:var(--ink2)}
+tr:hover td{background:#FAF8F3}
+.pill{display:inline-block;font:600 9.5px var(--mono);padding:2px 7px;border-radius:5px;border:1px solid currentColor}
+.yes{color:var(--acid)}.own{color:var(--blue)}.com{color:var(--amber)}.no{color:var(--ink3)}.mod{color:var(--magenta)}.adm{color:var(--red)}
+pre{margin:0;padding:14px;background:#12182B;color:#D9E2F5;font:11.5px/1.65 var(--mono);overflow:auto;max-height:400px;border-radius:0 0 8px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:15px}
+.g h3{margin:0 0 7px;font-size:14px;color:var(--blue)}
+.g ol,.g ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}.g li{margin-bottom:6px}
+.g code{font:11.5px var(--mono);background:#F1EEE6;padding:1px 5px;border-radius:4px;color:var(--ink)}
+.note{font:12px var(--sans);color:var(--ink2);padding:10px 16px;border-top:1px dashed var(--line);background:#FAF8F3}
+.wf{display:grid;grid-template-columns:1fr 250px}
+.wf .notes{border-left:1.5px solid var(--line);padding:14px;background:#FAF8F3;font-size:12px;color:var(--ink2)}
+.wf .notes h4{margin:0 0 8px;font:600 9.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink3)}
+.wf .notes ol{margin:0;padding-left:17px}.wf .notes li{margin-bottom:8px}
+.wf .notes .kv{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font:10.5px/1.8 var(--mono);color:var(--ink3)}
+@media(max-width:1000px){.wf{grid-template-columns:1fr}.wf .notes{border-left:0;border-top:1.5px solid var(--line)}}
+/* SVG wireframe + ERD language */
+.bx{fill:#fff;stroke:var(--line2);stroke-width:1.2}
+.sf{fill:#F4F2EC;stroke:var(--line2);stroke-width:1.2}
+.ph{fill:var(--ph)}
+.dash{fill:none;stroke:var(--line2);stroke-width:1.2;stroke-dasharray:5 4}
+.t{font:13px var(--sans);fill:var(--ink)}
+.tb2{font:600 15px var(--sans);fill:var(--ink)}
+.th{font:700 19px var(--sans);fill:var(--ink)}
+.ts{font:10.5px var(--mono);fill:var(--ink2)}
+.tw{font:600 11.5px var(--sans);fill:#fff}
+.ln{stroke:var(--line);stroke-width:1}
+.erdt{fill:#fff;stroke:var(--line2);stroke-width:1.3}
+.erdf{font:11px var(--mono);fill:var(--ink)}
+.erdn{font:600 13px var(--sans);fill:#fff}
+.edg{fill:none;stroke-width:1.5;opacity:.62}
+.edgl{font:9.5px var(--mono);fill:var(--ink2)}
+@media print{
+@page{size:A4 landscape;margin:9mm}
+body{background:#fff;font-size:10px}
+header,.nop{display:none!important}
+main{max-width:none;padding:0}
+section{break-before:page;page-break-before:always;margin:0}
+section:first-child{break-before:auto;page-break-before:auto}
+.sheet,.g{box-shadow:none;break-inside:avoid;page-break-inside:avoid;border-color:#000}
+.scroll{overflow:visible;padding:6px}.scroll svg{min-width:0}
+pre{max-height:none;background:#fff;color:#000;border:1px solid #999;font-size:8px}
+h1{font-size:34px}
+}
+</style></head><body>
+<header>
+<b>CareerConnect</b><span class="v">DESIGN PACK v2.0</span>
+<nav>
+<a href="#cover">Cover</a><a href="#erd">Schema</a><a href="#rels">Relations</a><a href="#state">States</a>
+<a href="#w1">Wireframes</a><a href="#access">Access</a><a href="#code">DBML</a><a href="#how">Submit</a>
+</nav>
+<button class="p" onclick="window.print()">⤓ Save as PDF</button>
+</header>
+<main>
+
+<section id="cover"><div class="sheet" style="--c:var(--blue)"><div class="pad">
+<div style="font:600 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acid)">Functional Specification v2.0 · design artefacts</div>
+<h1>Wireframes &amp; <em>Schema Diagram</em></h1>
+<p class="lede">CareerConnect — professional networking, long-form publishing and recruitment in one Django modular monolith.
+This document contains the complete entity relationship diagram, the relation and deletion-rule table, the application
+state machine, nine annotated wireframe sheets covering all four roles, the access matrix, and machine-readable schema exports.</p>
+<dl class="tb">
+<div><dt>Project</dt><dd>CareerConnect<small>Networking · Publishing · Recruitment</small></dd></div>
+<div><dt>Course</dt><dd>391 — University<small>Also a personal showcase project</small></dd></div>
+<div><dt>Student</dt><dd>‹your name›<small>‹student ID›</small></dd></div>
+<div><dt>Stack</dt><dd>Django 5.2 LTS + DRF<small>PostgreSQL 16 · Bootstrap 5</small></dd></div>
+<div><dt>Entities</dt><dd>26 tables<small>40 foreign-key relations</small></dd></div>
+<div><dt>Wireframes</dt><dd>9 sheets<small>Visitor · Member · Employer · Admin</small></dd></div>
+<div><dt>Issued</dt><dd>16 November 2026<small>Revision A</small></dd></div>
+<div><dt>Contents</dt><dd>ERD · Relations · States<small>Wireframes · Access · DBML</small></dd></div>
+</dl>
+</div></div></section>
+
+<section id="erd"><div class="sheet" style="--c:var(--acid)">
+<div class="sh"><span class="n">01</span><h2>Entity relationship diagram</h2>
+<span class="m">26 tables</span><span class="m">PostgreSQL 16</span><span class="m">key fields shown</span></div>
+<div class="scroll">
+<svg viewBox="0 0 2250 880" role="img" aria-label="CareerConnect entity relationship diagram">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,1 L9,5 L0,9" fill="none" stroke="#41506F" stroke-width="1.5"/></marker></defs>
+<g stroke="#1E4FD8" stroke-opacity=".07" stroke-width="1">
+<path d="M0 60H2250M0 180H2250M0 300H2250M0 420H2250M0 540H2250M0 660H2250M0 780H2250"/>
+<path d="M300 0V880M690 0V880M1080 0V880M1470 0V880M1860 0V880"/></g>
+
+<!-- edges -->
+<g class="edg" stroke="#1E4FD8" marker-end="url(#a)">
+<path d="M266,111 C340,111 350,400 420,400"/><path d="M266,285 C340,285 350,415 420,415"/>
+<path d="M266,442 L420,442"/><path d="M266,705 C340,705 350,478 420,478"/><path d="M148,629 L148,659"/>
+<path d="M538,174 L538,361"/><path d="M600,331 L600,361"/><path d="M538,535 L538,505"/>
+<path d="M656,755 C730,755 730,470 656,470"/></g>
+<g class="edg" stroke="#0E7490" marker-end="url(#a)">
+<path d="M810,102 C730,102 740,398 656,398"/><path d="M1200,93 C1130,93 1120,102 1046,102"/></g>
+<g class="edg" stroke="#6D3FD4" marker-end="url(#a)">
+<path d="M810,276 C730,276 740,418 656,418"/><path d="M810,433 L656,433"/>
+<path d="M928,204 L928,174"/><path d="M810,400 C782,400 782,150 810,150"/>
+<path d="M1046,240 C1120,240 1130,230 1200,230"/><path d="M1046,420 C1120,420 1130,280 1200,280"/></g>
+<g class="edg" stroke="#C81E63" marker-end="url(#a)">
+<path d="M810,564 C730,564 740,462 656,462"/><path d="M1046,545 C1140,545 1150,320 1200,320"/>
+<path d="M1046,687 C1120,687 1130,300 1200,300"/><path d="M1046,670 C1120,670 1130,424 1200,424"/>
+<path d="M1436,300 C1484,300 1484,556 1436,556"/></g>
+<g class="edg" stroke="#A66300" marker-end="url(#a)">
+<path d="M1708,204 L1708,174"/><path d="M1826,430 C1884,430 1884,102 1826,102"/></g>
+<g class="edg" stroke="#4C7A0B" marker-end="url(#a)">
+<path d="M1708,539 L1708,569"/><path d="M1980,433 L1826,433"/>
+<path d="M1980,470 C1900,470 1900,755 1826,755"/><path d="M2098,535 L2098,505"/>
+<path d="M1708,819 C1708,862 380,862 380,433 L420,433" stroke-dasharray="6 4"/></g>
+
+<!-- col 0 : accounts satellites -->
+<g><rect class="erdt" x="30" y="30" width="236" height="162" rx="7"/><path d="M30,37a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#1E4FD8"/>
+<text class="erdn" x="42" y="49">UserProfile</text><text class="erdf" x="42" y="76">
+<tspan x="42" dy="0">PK id</tspan><tspan x="42" dy="17">FK user_id → User  «U,1:1»</tspan><tspan x="42" dy="17">handle  «U» public URL key</tspan>
+<tspan x="42" dy="17">display_name · headline</tspan><tspan x="42" dy="17">bio · avatar</tspan><tspan x="42" dy="17">profile_visibility  «enum»</tspan><tspan x="42" dy="17">city · country · website</tspan></text></g>
+<g><rect class="erdt" x="30" y="222" width="236" height="127" rx="7"/><path d="M30,229a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#1E4FD8"/>
+<text class="erdn" x="42" y="241">Education</text><text class="erdf" x="42" y="268">
+<tspan x="42" dy="0">PK id</tspan><tspan x="42" dy="17">FK user_id → User</tspan><tspan x="42" dy="17">institution · degree · field</tspan>
+<tspan x="42" dy="17">start_date · end_date</tspan><tspan x="42" dy="17">order  · max 10 / user</tspan></text></g>
+<g><rect class="erdt" x="30" y="379" width="236" height="127" rx="7"/><path d="M30,386a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#1E4FD8"/>
+<text class="erdn" x="42" y="398">Experience</text><text class="erdf" x="42" y="425">
+<tspan x="42" dy="0">PK id</tspan><tspan x="42" dy="17">FK user_id → User</tspan><tspan x="42" dy="17">company_name (text, not FK)</tspan>
+<tspan x="42" dy="17">title · is_current</tspan><tspan x="42" dy="17">start_date · end_date</tspan></text></g>
+<g><rect class="erdt" x="30" y="536" width="236" height="93" rx="7"/><path d="M30,543a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#1E4FD8"/>
+<text class="erdn" x="42" y="555">Skill</text><text class="erdf" x="42" y="582">
+<tspan x="42" dy="0">PK id</tspan><tspan x="42" dy="17">name  «U lower(name)»</tspan><tspan x="42" dy="17">slug  «U»</tspan></text></g>
+<g><rect class="erdt" x="30" y="659" width="236" height="93" rx="7"/><path d="M30,666a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#1E4FD8"/>
+<text class="erdn" x="42" y="678">UserSkill</text><text class="erdf" x="42" y="705">
+<tspan x="42" dy="0">PK id</tspan><tspan x="42" dy="17">FK user_id → User</tspan><tspan x="42" dy="17">FK skill_id → Skill  «U(user,skill)»</tspan></text></g>
+
+<!-- col 1 -->
+<g><rect class="erdt" x="420" y="30" width="236" height="144" rx="7"/><path d="M420,37a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C42B2B"/>
+<text class="erdn" x="432" y="49">AuditLog</text><text class="erdf" x="432" y="76">
+<tspan x="432" dy="0">PK id</tspan><tspan x="432" dy="17">FK actor_id → User</tspan><tspan x="432" dy="17">action · reason</tspan>
+<tspan x="432" dy="17">target_type + target_id (no FK)</tspan><tspan x="432" dy="17">metadata jsonb · created_at</tspan><tspan x="432" dy="17">APPEND-ONLY</tspan></text></g>
+<g><rect class="erdt" x="420" y="204" width="236" height="127" rx="7"/><path d="M420,211a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C42B2B"/>
+<text class="erdn" x="432" y="223">Report</text><text class="erdf" x="432" y="250">
+<tspan x="432" dy="0">PK id</tspan><tspan x="432" dy="17">FK reporter_id → User</tspan><tspan x="432" dy="17">target_type + target_id</tspan>
+<tspan x="432" dy="17">status  «enum»</tspan><tspan x="432" dy="17">FK reviewed_by_id → User «N»</tspan></text></g>
+<g><rect x="416" y="357" width="244" height="152" rx="9" fill="none" stroke="#1E4FD8" stroke-width="2.5" stroke-dasharray="7 4"/>
+<rect class="erdt" x="420" y="361" width="236" height="144" rx="7"/><path d="M420,368a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#1E4FD8"/>
+<text class="erdn" x="432" y="380">User  ★ hub</text><text class="erdf" x="432" y="407">
+<tspan x="432" dy="0">PK id</tspan><tspan x="432" dy="17">email  «U lower(email), login»</tspan><tspan x="432" dy="17">password (hash)</tspan>
+<tspan x="432" dy="17">account_status  «enum»</tspan><tspan x="432" dy="17">is_staff · is_superuser</tspan><tspan x="432" dy="17">terms_accepted_at · date_joined</tspan></text></g>
+<g><rect class="erdt" x="420" y="535" width="236" height="144" rx="7"/><path d="M420,542a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#0F766E"/>
+<text class="erdn" x="432" y="554">Notification</text><text class="erdf" x="432" y="581">
+<tspan x="432" dy="0">PK id</tspan><tspan x="432" dy="17">FK recipient_id → User</tspan><tspan x="432" dy="17">FK actor_id → User  «N»</tspan>
+<tspan x="432" dy="17">verb  «enum»</tspan><tspan x="432" dy="17">target_type + target_id</tspan><tspan x="432" dy="17">read_at · created_at</tspan></text></g>
+<g><rect class="erdt" x="420" y="709" width="236" height="93" rx="7"/><path d="M420,716a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#0E7490"/>
+<text class="erdn" x="432" y="728">Follow</text><text class="erdf" x="432" y="755">
+<tspan x="432" dy="0">PK id</tspan><tspan x="432" dy="17">FK follower_id → User</tspan><tspan x="432" dy="17">FK followed_id → User  «U pair, no self»</tspan></text></g>
+
+<!-- col 2 -->
+<g><rect class="erdt" x="810" y="30" width="236" height="144" rx="7"/><path d="M810,37a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#0E7490"/>
+<text class="erdn" x="822" y="49">Post</text><text class="erdf" x="822" y="76">
+<tspan x="822" dy="0">PK id</tspan><tspan x="822" dy="17">FK author_id → User</tspan><tspan x="822" dy="17">body (2000)</tspan>
+<tspan x="822" dy="17">visibility  PUBLIC | PRIVATE</tspan><tspan x="822" dy="17">status  ACTIVE|REMOVED|DELETED</tspan><tspan x="822" dy="17">created_at «idx» · edited_at</tspan></text></g>
+<g><rect class="erdt" x="810" y="204" width="236" height="144" rx="7"/><path d="M810,211a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#6D3FD4"/>
+<text class="erdn" x="822" y="223">Comment</text><text class="erdf" x="822" y="250">
+<tspan x="822" dy="0">PK id</tspan><tspan x="822" dy="17">FK author_id → User</tspan><tspan x="822" dy="17">FK post_id → Post  «N»</tspan>
+<tspan x="822" dy="17">FK article_id → Article  «N»</tspan><tspan x="822" dy="17">CHECK exactly one target</tspan><tspan x="822" dy="17">body (1000) · status</tspan></text></g>
+<g><rect class="erdt" x="810" y="378" width="236" height="110" rx="7"/><path d="M810,385a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#6D3FD4"/>
+<text class="erdn" x="822" y="397">Like</text><text class="erdf" x="822" y="424">
+<tspan x="822" dy="0">PK id</tspan><tspan x="822" dy="17">FK user_id → User</tspan><tspan x="822" dy="17">FK post_id «N» · FK article_id «N»</tspan>
+<tspan x="822" dy="17">U(user,post) · U(user,article)</tspan></text></g>
+<g><rect class="erdt" x="810" y="518" width="236" height="93" rx="7"/><path d="M810,525a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C81E63"/>
+<text class="erdn" x="822" y="537">Bookmark</text><text class="erdf" x="822" y="564">
+<tspan x="822" dy="0">PK id</tspan><tspan x="822" dy="17">FK user_id → User</tspan><tspan x="822" dy="17">FK article_id → Article «U pair»</tspan></text></g>
+<g><rect class="erdt" x="810" y="641" width="236" height="93" rx="7"/><path d="M810,648a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C81E63"/>
+<text class="erdn" x="822" y="660">ArticleTag</text><text class="erdf" x="822" y="687">
+<tspan x="822" dy="0">PK id</tspan><tspan x="822" dy="17">FK article_id → Article</tspan><tspan x="822" dy="17">FK tag_id → Tag  «U pair, max 5»</tspan></text></g>
+
+<!-- col 3 -->
+<g><rect class="erdt" x="1200" y="30" width="236" height="127" rx="7"/><path d="M1200,37a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#0E7490"/>
+<text class="erdn" x="1212" y="49">PostImage</text><text class="erdf" x="1212" y="76">
+<tspan x="1212" dy="0">PK id</tspan><tspan x="1212" dy="17">FK post_id → Post</tspan><tspan x="1212" dy="17">image · thumbnail</tspan>
+<tspan x="1212" dy="17">order · alt_text</tspan><tspan x="1212" dy="17">max 4 / post · EXIF stripped</tspan></text></g>
+<g><rect class="erdt" x="1200" y="187" width="236" height="161" rx="7"/><path d="M1200,194a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C81E63"/>
+<text class="erdn" x="1212" y="206">Article</text><text class="erdf" x="1212" y="233">
+<tspan x="1212" dy="0">PK id</tspan><tspan x="1212" dy="17">FK author_id → User</tspan><tspan x="1212" dy="17">title · slug «U» · body</tspan>
+<tspan x="1212" dy="17">excerpt · cover_image</tspan><tspan x="1212" dy="17">FK category_id → ArticleCategory</tspan>
+<tspan x="1212" dy="17">status DRAFT|PUBLISHED|</tspan><tspan x="1212" dy="17">UNPUBLISHED|REMOVED|DELETED</tspan></text></g>
+<g><rect class="erdt" x="1200" y="378" width="236" height="93" rx="7"/><path d="M1200,385a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C81E63"/>
+<text class="erdn" x="1212" y="397">Tag</text><text class="erdf" x="1212" y="424">
+<tspan x="1212" dy="0">PK id</tspan><tspan x="1212" dy="17">name «U lower(name)»</tspan><tspan x="1212" dy="17">slug «U» · members create</tspan></text></g>
+<g><rect class="erdt" x="1200" y="501" width="236" height="110" rx="7"/><path d="M1200,508a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#C81E63"/>
+<text class="erdn" x="1212" y="520">ArticleCategory</text><text class="erdf" x="1212" y="547">
+<tspan x="1212" dy="0">PK id</tspan><tspan x="1212" dy="17">name «U» · slug «U»</tspan><tspan x="1212" dy="17">description · order</tspan>
+<tspan x="1212" dy="17">admin-managed only</tspan></text></g>
+
+<!-- col 4 -->
+<g><rect class="erdt" x="1590" y="30" width="236" height="144" rx="7"/><path d="M1590,37a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#A66300"/>
+<text class="erdn" x="1602" y="49">Company</text><text class="erdf" x="1602" y="76">
+<tspan x="1602" dy="0">PK id</tspan><tspan x="1602" dy="17">name · slug «U» · logo</tspan><tspan x="1602" dy="17">industry · city · country</tspan>
+<tspan x="1602" dy="17">status ACTIVE|RESTRICTED|REMOVED</tspan><tspan x="1602" dy="17">FK created_by_id → User</tspan><tspan x="1602" dy="17">verification_status «unused v1»</tspan></text></g>
+<g><rect class="erdt" x="1590" y="204" width="236" height="127" rx="7"/><path d="M1590,211a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#A66300"/>
+<text class="erdn" x="1602" y="223">CompanyMembership</text><text class="erdf" x="1602" y="250">
+<tspan x="1602" dy="0">PK id</tspan><tspan x="1602" dy="17">FK company_id → Company</tspan><tspan x="1602" dy="17">FK user_id → User «U(company,user)»</tspan>
+<tspan x="1602" dy="17">role OWNER | RECRUITER</tspan><tspan x="1602" dy="17">status PENDING|ACTIVE|REVOKED</tspan></text></g>
+<g><rect class="erdt" x="1590" y="361" width="236" height="178" rx="7"/><path d="M1590,368a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#4C7A0B"/>
+<text class="erdn" x="1602" y="380">Job</text><text class="erdf" x="1602" y="407">
+<tspan x="1602" dy="0">PK id</tspan><tspan x="1602" dy="17">FK company_id → Company</tspan><tspan x="1602" dy="17">title · description · slug</tspan>
+<tspan x="1602" dy="17">employment_type · workplace_type</tspan><tspan x="1602" dy="17">salary_min ≤ salary_max «CHECK»</tspan>
+<tspan x="1602" dy="17">deadline «idx» · vacancies</tspan><tspan x="1602" dy="17">FK category_id → JobCategory</tspan>
+<tspan x="1602" dy="17">status DRAFT|OPEN|CLOSED|…</tspan><tspan x="1602" dy="17">EXPIRED = derived, not stored</tspan></text></g>
+<g><rect class="erdt" x="1590" y="569" width="236" height="93" rx="7"/><path d="M1590,576a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#4C7A0B"/>
+<text class="erdn" x="1602" y="588">JobCategory</text><text class="erdf" x="1602" y="615">
+<tspan x="1602" dy="0">PK id</tspan><tspan x="1602" dy="17">name «U» · slug «U»</tspan><tspan x="1602" dy="17">order · admin-managed</tspan></text></g>
+<g><rect class="erdt" x="1590" y="692" width="236" height="127" rx="7"/><path d="M1590,699a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#4C7A0B"/>
+<text class="erdn" x="1602" y="711">Resume</text><text class="erdf" x="1602" y="738">
+<tspan x="1602" dy="0">PK id</tspan><tspan x="1602" dy="17">FK owner_id → User</tspan><tspan x="1602" dy="17">file — PRIVATE, outside MEDIA</tspan>
+<tspan x="1602" dy="17">is_default «partial U(owner)»</tspan><tspan x="1602" dy="17">is_deleted · FILE IMMUTABLE</tspan></text></g>
+
+<!-- col 5 -->
+<g><rect class="erdt" x="1980" y="361" width="236" height="144" rx="7"/><path d="M1980,368a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#4C7A0B"/>
+<text class="erdn" x="1992" y="380">JobApplication</text><text class="erdf" x="1992" y="407">
+<tspan x="1992" dy="0">PK id</tspan><tspan x="1992" dy="17">FK job_id → Job</tspan><tspan x="1992" dy="17">FK applicant_id → User</tspan>
+<tspan x="1992" dy="17">FK resume_id → Resume (pinned)</tspan><tspan x="1992" dy="17">cover_letter · submitted_at</tspan><tspan x="1992" dy="17">status «enum» · U(job,applicant)</tspan></text></g>
+<g><rect class="erdt" x="1980" y="535" width="236" height="144" rx="7"/><path d="M1980,542a7,7 0 0 1 7,-7h222a7,7 0 0 1 7,7v19h-236z" fill="#4C7A0B"/>
+<text class="erdn" x="1992" y="554">ApplicationStatusHistory</text><text class="erdf" x="1992" y="581">
+<tspan x="1992" dy="0">PK id</tspan><tspan x="1992" dy="17">FK application_id → JobApplication</tspan><tspan x="1992" dy="17">from_status · to_status</tspan>
+<tspan x="1992" dy="17">FK actor_id → User</tspan><tspan x="1992" dy="17">reason · created_at</tspan><tspan x="1992" dy="17">APPEND-ONLY</tspan></text></g>
+
+<g><rect x="1980" y="30" width="236" height="150" rx="7" fill="#FAF8F3" stroke="#98A3B8" stroke-dasharray="5 4"/>
+<text class="ts" x="1994" y="52" style="font-weight:600">LEGEND</text><text class="ts" x="1994" y="74">
+<tspan x="1994" dy="0">PK primary key   FK foreign key</tspan><tspan x="1994" dy="16">U unique   N nullable   idx index</tspan>
+<tspan x="1994" dy="16">Arrow points to the "one" side.</tspan><tspan x="1994" dy="16">All drawn edges are N:1 except</tspan>
+<tspan x="1994" dy="16">UserProfile → User (1:1).</tspan><tspan x="1994" dy="16">Dashed = long-distance FK.</tspan><tspan x="1994" dy="16">Colour = Django app boundary.</tspan></text></g>
+<text class="ts" x="30" y="862">CareerConnect ERD v2.0 · key fields shown for readability · complete column list in the DBML export · every relation and delete rule listed in section 02</text>
+</svg></div>
+<div class="note"><b>App colours:</b> blue = accounts · cyan = networking · violet = interactions · magenta = articles · amber = companies · green = recruitment · red = moderation · teal = notifications.
+Long-distance FKs to <b>User</b> (Article.author, Company.created_by, Job.created_by, JobApplication.applicant, History.actor) are named inside each table and listed below rather than drawn, to keep the diagram readable.</div>
+</div></section>
+
+<section id="rels"><div class="sheet" style="--c:var(--amber)">
+<div class="sh"><span class="n">02</span><h2>Relations &amp; deletion rules</h2><span class="m">40 foreign keys</span><span class="m">soft delete only in v1</span></div>
+<div class="pad" style="overflow-x:auto">
+<table><thead><tr><th>From (many)</th><th>Field</th><th>To (one)</th><th>Card.</th><th>on_delete</th><th>Reason</th></tr></thead><tbody>
+<tr><td>UserProfile</td><td class="m">user_id</td><td>User</td><td class="m">1:1</td><td class="m">CASCADE</td><td>Profile cannot exist alone</td></tr>
+<tr><td>Education</td><td class="m">user_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Owned sub-record</td></tr>
+<tr><td>Experience</td><td class="m">user_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Owned sub-record</td></tr>
+<tr><td>UserSkill</td><td class="m">user_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Relation row</td></tr>
+<tr><td>UserSkill</td><td class="m">skill_id</td><td>Skill</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Taxonomy in use</td></tr>
+<tr><td>Post</td><td class="m">author_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Content has business value</td></tr>
+<tr><td>PostImage</td><td class="m">post_id</td><td>Post</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Attachment</td></tr>
+<tr><td>Follow</td><td class="m">follower_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Ephemeral relation</td></tr>
+<tr><td>Follow</td><td class="m">followed_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Ephemeral relation</td></tr>
+<tr><td>Comment</td><td class="m">author_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Attribution retained</td></tr>
+<tr><td>Comment</td><td class="m">post_id «null»</td><td>Post</td><td class="m">N:1</td><td class="m">CASCADE</td><td>CHECK: one target</td></tr>
+<tr><td>Comment</td><td class="m">article_id «null»</td><td>Article</td><td class="m">N:1</td><td class="m">CASCADE</td><td>CHECK: one target</td></tr>
+<tr><td>Like</td><td class="m">user_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Ephemeral relation</td></tr>
+<tr><td>Like</td><td class="m">post_id «null»</td><td>Post</td><td class="m">N:1</td><td class="m">CASCADE</td><td>CHECK: one target</td></tr>
+<tr><td>Like</td><td class="m">article_id «null»</td><td>Article</td><td class="m">N:1</td><td class="m">CASCADE</td><td>CHECK: one target</td></tr>
+<tr><td>Article</td><td class="m">author_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Content has business value</td></tr>
+<tr><td>Article</td><td class="m">category_id</td><td>ArticleCategory</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Reassign before delete</td></tr>
+<tr><td>ArticleTag</td><td class="m">article_id</td><td>Article</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Join row</td></tr>
+<tr><td>ArticleTag</td><td class="m">tag_id</td><td>Tag</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Join row</td></tr>
+<tr><td>Bookmark</td><td class="m">user_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Private relation</td></tr>
+<tr><td>Bookmark</td><td class="m">article_id</td><td>Article</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Private relation</td></tr>
+<tr><td>Company</td><td class="m">created_by_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Ownership history</td></tr>
+<tr><td>CompanyMembership</td><td class="m">company_id</td><td>Company</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Authorization record</td></tr>
+<tr><td>CompanyMembership</td><td class="m">user_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Authorization record</td></tr>
+<tr><td>CompanyMembership</td><td class="m">invited_by_id «null»</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Audit trail</td></tr>
+<tr><td>CompanyMembership</td><td class="m">decided_by_id «null»</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Audit trail</td></tr>
+<tr><td>Job</td><td class="m">company_id</td><td>Company</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Recruitment record</td></tr>
+<tr><td>Job</td><td class="m">category_id</td><td>JobCategory</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Taxonomy in use</td></tr>
+<tr><td>Job</td><td class="m">created_by_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Attribution</td></tr>
+<tr><td>Resume</td><td class="m">owner_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Referenced by applications</td></tr>
+<tr><td>JobApplication</td><td class="m">job_id</td><td>Job</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Recruitment record</td></tr>
+<tr><td>JobApplication</td><td class="m">applicant_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Recruitment record</td></tr>
+<tr><td>JobApplication</td><td class="m">resume_id</td><td>Resume</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Pins submitted version</td></tr>
+<tr><td>ApplicationStatusHistory</td><td class="m">application_id</td><td>JobApplication</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Belongs to application</td></tr>
+<tr><td>ApplicationStatusHistory</td><td class="m">actor_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Who changed the status</td></tr>
+<tr><td>Report</td><td class="m">reporter_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Moderation record</td></tr>
+<tr><td>Report</td><td class="m">reviewed_by_id «null»</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Moderation record</td></tr>
+<tr><td>AuditLog</td><td class="m">actor_id</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Immutable audit</td></tr>
+<tr><td>Notification</td><td class="m">recipient_id</td><td>User</td><td class="m">N:1</td><td class="m">CASCADE</td><td>Personal, disposable</td></tr>
+<tr><td>Notification</td><td class="m">actor_id «null»</td><td>User</td><td class="m">N:1</td><td class="m">PROTECT</td><td>Attribution</td></tr>
+</tbody></table></div>
+<div class="note"><b>Integrity constraints:</b> unique(lower(email)) · unique(job, applicant) · unique(follower, followed) + CHECK follower ≠ followed ·
+unique(user, post) and unique(user, article) where not null · CHECK exactly one of comment.post / comment.article · CHECK salary_min ≤ salary_max ·
+partial unique(owner) WHERE is_default · unique(lower(name)) on Skill and Tag.
+<b>Rule:</b> business, legal and audit records use PROTECT; ephemeral relation rows use CASCADE. No record is hard-deleted in v1.</div>
+</div></section>
+
+<section id="state"><div class="sheet" style="--c:var(--violet)">
+<div class="sh"><span class="n">03</span><h2>Application state machine</h2><span class="m">illegal transition → 409</span><span class="m">row lock + expected_status</span></div>
+<div class="scroll"><svg viewBox="0 0 1000 380" role="img" aria-label="Job application state machine">
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,1 L9,5 L0,9" fill="none" stroke="#4C7A0B" stroke-width="1.6"/></marker></defs>
+<g fill="none" stroke="#4C7A0B" stroke-width="1.6" marker-end="url(#s)">
+<path d="M186,160 L292,160"/><path d="M462,150 C520,150 530,96 588,96"/>
+<path d="M758,96 L862,96"/><path d="M462,175 C540,175 560,268 862,268"/>
+<path d="M758,110 C800,110 820,250 862,258"/><path d="M120,182 C120,240 200,300 292,300"/>
+<path d="M377,182 L377,278"/></g>
+<g class="ts" fill="#41506F">
+<text x="239" y="152" text-anchor="middle">employer</text><text x="525" y="112" text-anchor="middle">employer</text>
+<text x="810" y="88" text-anchor="middle">employer</text><text x="640" y="252" text-anchor="middle">employer</text>
+<text x="812" y="196" text-anchor="middle">employer</text><text x="172" y="262" text-anchor="middle">candidate</text>
+<text x="392" y="234">candidate</text></g>
+<g><rect x="20" y="138" width="166" height="44" rx="9" fill="#fff" stroke="#4C7A0B" stroke-width="1.6"/>
+<text class="t" x="103" y="165" text-anchor="middle" style="font:600 12px var(--mono)">SUBMITTED</text></g>
+<g><rect x="292" y="138" width="170" height="44" rx="9" fill="#fff" stroke="#4C7A0B" stroke-width="1.6"/>
+<text class="t" x="377" y="165" text-anchor="middle" style="font:600 12px var(--mono)">UNDER_REVIEW</text></g>
+<g><rect x="588" y="74" width="170" height="44" rx="9" fill="#fff" stroke="#4C7A0B" stroke-width="1.6"/>
+<text class="t" x="673" y="101" text-anchor="middle" style="font:600 12px var(--mono)">SHORTLISTED</text></g>
+<g><rect x="862" y="74" width="120" height="44" rx="9" fill="#F0F6E6" stroke="#4C7A0B" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text class="t" x="922" y="101" text-anchor="middle" style="font:600 12px var(--mono)">ACCEPTED</text></g>
+<g><rect x="862" y="246" width="120" height="44" rx="9" fill="#FBEDED" stroke="#C42B2B" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text class="t" x="922" y="273" text-anchor="middle" style="font:600 12px var(--mono)">REJECTED</text></g>
+<g><rect x="292" y="278" width="170" height="44" rx="9" fill="#F4F2EC" stroke="#41506F" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text class="t" x="377" y="305" text-anchor="middle" style="font:600 12px var(--mono)">WITHDRAWN</text></g>
+<text class="ts" x="922" y="136" text-anchor="middle">TERMINAL</text><text class="ts" x="922" y="308" text-anchor="middle">TERMINAL</text>
+<text class="ts" x="377" y="340" text-anchor="middle">TERMINAL · candidate only</text>
+<text class="ts" x="20" y="30">Every transition writes an ApplicationStatusHistory row (from, to, actor, reason, timestamp) inside the same transaction.</text>
+<text class="ts" x="20" y="360" fill="#C42B2B">Employers may never set WITHDRAWN. Candidates may set nothing else. ACCEPTED / REJECTED / WITHDRAWN are terminal.</text>
+</svg></div></div></section>
+
+<section id="w1"><div class="sheet" style="--c:var(--cyan)">
+<div class="sh"><span class="n">W-01</span><h2>Public home</h2><span class="m">/</span><span class="m">Anonymous</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 600">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Posts   Articles   Jobs   Companies</text>
+<rect x="800" y="14" width="80" height="26" rx="6" class="bx"/><text class="ts" x="840" y="31" text-anchor="middle">Log in</text>
+<rect x="890" y="14" width="90" height="26" rx="6" fill="#0E7490"/><text class="tw" x="935" y="31" text-anchor="middle">Register</text>
+<text class="th" x="24" y="106">Build your career in public.</text>
+<text class="t" x="24" y="132" fill="#41506F">Networking, long-form writing and hiring — one account.</text>
+<rect x="24" y="152" width="170" height="34" rx="7" fill="#0E7490"/><text class="tw" x="109" y="174" text-anchor="middle">Create your profile</text>
+<rect x="206" y="152" width="190" height="34" rx="7" class="bx"/><text class="ts" x="301" y="174" text-anchor="middle">Browse 1,284 open jobs</text>
+<circle cx="410" cy="169" r="10" fill="#0E7490"/><text class="tw" x="410" y="173" text-anchor="middle" style="font-size:10px">1</text>
+<g><rect class="bx" x="24" y="212" width="300" height="130" rx="9"/><text class="tb2" x="40" y="240">Latest posts</text>
+<text class="ts" x="40" y="260">public · chronological</text><rect class="ph" x="40" y="274" width="260" height="8" rx="4"/>
+<rect class="ph" x="40" y="290" width="230" height="8" rx="4"/><rect class="ph" x="40" y="306" width="250" height="8" rx="4"/></g>
+<g><rect class="bx" x="350" y="212" width="300" height="130" rx="9"/><text class="tb2" x="366" y="240">Featured articles</text>
+<text class="ts" x="366" y="260">published only — drafts never leak</text><rect class="ph" x="366" y="274" width="260" height="8" rx="4"/>
+<rect class="ph" x="366" y="290" width="220" height="8" rx="4"/><rect class="ph" x="366" y="306" width="245" height="8" rx="4"/></g>
+<g><rect class="bx" x="676" y="212" width="300" height="130" rx="9"/><text class="tb2" x="692" y="240">Hiring now</text>
+<text class="ts" x="692" y="260">OPEN ∧ deadline in future</text><rect class="ph" x="692" y="274" width="260" height="8" rx="4"/>
+<rect class="ph" x="692" y="290" width="235" height="8" rx="4"/><rect class="ph" x="692" y="306" width="250" height="8" rx="4"/></g>
+<circle cx="662" cy="228" r="10" fill="#0E7490"/><text class="tw" x="662" y="232" text-anchor="middle" style="font-size:10px">2</text>
+<text class="tb2" x="24" y="382">Open roles this week</text>
+<g><rect class="bx" x="24" y="398" width="952" height="52" rx="8"/><text class="t" x="42" y="422">Senior Backend Engineer</text>
+<text class="ts" x="42" y="440">Northwind Labs · Dhaka · Hybrid · BDT 180k–240k / month</text>
+<rect x="880" y="414" width="76" height="22" rx="5" fill="#F0F6E6" stroke="#4C7A0B"/><text class="ts" x="918" y="429" text-anchor="middle" fill="#4C7A0B">OPEN</text></g>
+<g><rect class="bx" x="24" y="458" width="952" height="52" rx="8"/><text class="t" x="42" y="482">Product Designer</text>
+<text class="ts" x="42" y="500">Kite Studio · Remote · EUR 55k–70k / year</text>
+<rect x="880" y="474" width="76" height="22" rx="5" fill="#F0F6E6" stroke="#4C7A0B"/><text class="ts" x="918" y="489" text-anchor="middle" fill="#4C7A0B">OPEN</text></g>
+<circle cx="960" cy="392" r="10" fill="#0E7490"/><text class="tw" x="960" y="396" text-anchor="middle" style="font-size:10px">3</text>
+<text class="ts" x="440" y="556">‹ Prev   [1]  2   3   …   Next ›</text>
+<circle cx="560" cy="552" r="10" fill="#0E7490"/><text class="tw" x="560" y="556" text-anchor="middle" style="font-size:10px">4</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>No login wall. Visitors browse everything before registering.</li>
+<li>All three previews use the same <code>visible_to()</code> queryset — drafts and private posts cannot leak.</li>
+<li>Job list filters server-side: status OPEN ∧ not expired ∧ company ACTIVE.</li>
+<li>Page-number pagination, 20 per page.</li></ol>
+<div class="kv">Route /<br>Access anonymous<br>Module core + all<br>Device desktop 1000px</div></div></div></div></section>
+
+<section id="w2"><div class="sheet" style="--c:var(--cyan)">
+<div class="sh"><span class="n">W-02</span><h2>Member feed &amp; post composer</h2><span class="m">/posts/</span><span class="m">Member · ACTIVE to write</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 620">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Feed   Articles   Jobs   Notifications</text>
+<rect x="880" y="14" width="100" height="26" rx="6" fill="#0E7490"/><text class="tw" x="930" y="31" text-anchor="middle">＋ Post</text>
+<rect class="bx" x="24" y="72" width="200" height="200" rx="9"/>
+<rect x="34" y="84" width="180" height="28" rx="6" fill="#0E7490"/><text class="tw" x="46" y="103">Feed</text>
+<text class="t" x="46" y="134">My posts</text><text class="ts" x="196" y="134" text-anchor="end">12</text>
+<text class="t" x="46" y="162">Following</text><text class="ts" x="196" y="162" text-anchor="end">184</text>
+<text class="t" x="46" y="190">Followers</text><text class="ts" x="196" y="190" text-anchor="end">207</text>
+<text class="t" x="46" y="218">Bookmarks</text><text class="ts" x="196" y="218" text-anchor="end">9</text>
+<text class="t" x="46" y="246">Drafts</text><text class="ts" x="196" y="246" text-anchor="end">3</text>
+<rect class="sf" x="248" y="72" width="500" height="34" rx="6"/><text class="ts" x="266" y="94">Following</text>
+<text class="tb2" x="360" y="94">Discover</text><line x1="356" y1="102" x2="424" y2="102" stroke="#0E7490" stroke-width="2.5"/>
+<circle cx="762" cy="89" r="10" fill="#0E7490"/><text class="tw" x="762" y="93" text-anchor="middle" style="font-size:10px">1</text>
+<rect class="bx" x="248" y="122" width="500" height="164" rx="9"/><text class="tb2" x="266" y="148">Compose</text>
+<rect class="dash" x="266" y="160" width="464" height="52" rx="7"/><text class="ts" x="278" y="182">Shipped row-level locking on application status today…</text>
+<rect class="dash" x="266" y="220" width="464" height="30" rx="7"/><text class="ts" x="498" y="240" text-anchor="middle">image drop zone · max 4 · ≤ 5 MB · EXIF stripped</text>
+<circle cx="742" cy="235" r="10" fill="#0E7490"/><text class="tw" x="742" y="239" text-anchor="middle" style="font-size:10px">2</text>
+<rect x="266" y="258" width="76" height="22" rx="11" fill="#0E7490"/><text class="tw" x="304" y="273" text-anchor="middle" style="font-size:10px">PUBLIC</text>
+<rect x="350" y="258" width="76" height="22" rx="11" class="bx"/><text class="ts" x="388" y="273" text-anchor="middle">PRIVATE</text>
+<circle cx="440" cy="269" r="10" fill="#0E7490"/><text class="tw" x="440" y="273" text-anchor="middle" style="font-size:10px">3</text>
+<rect x="640" y="256" width="90" height="26" rx="6" fill="#0E7490"/><text class="tw" x="685" y="273" text-anchor="middle">Publish</text>
+<g><rect class="bx" x="248" y="302" width="500" height="140" rx="9"/><circle class="ph" cx="284" cy="334" r="16"/>
+<text class="tb2" x="312" y="330">Imran Hossain</text><text class="ts" x="312" y="348">2 hours ago · PUBLIC</text>
+<rect class="ph" x="266" y="366" width="464" height="8" rx="4"/><rect class="ph" x="266" y="382" width="420" height="8" rx="4"/>
+<rect class="ph" x="266" y="398" width="440" height="8" rx="4"/>
+<rect class="bx" x="266" y="414" width="70" height="22" rx="6"/><text class="ts" x="301" y="429" text-anchor="middle">♡ 24</text>
+<rect class="bx" x="344" y="414" width="70" height="22" rx="6"/><text class="ts" x="379" y="429" text-anchor="middle">💬 6</text>
+<rect class="bx" x="422" y="414" width="70" height="22" rx="6"/><text class="ts" x="457" y="429" text-anchor="middle">Report</text></g>
+<g><rect class="bx" x="248" y="458" width="500" height="120" rx="9"/><circle class="ph" cx="284" cy="490" r="16"/>
+<text class="tb2" x="312" y="486">Sara Chowdhury</text><text class="ts" x="312" y="504">5 hours ago · PUBLIC</text>
+<rect class="ph" x="266" y="522" width="464" height="8" rx="4"/><rect class="ph" x="266" y="538" width="390" height="8" rx="4"/>
+<text class="ts" x="266" y="566">♡ 51    💬 12    Report</text></g>
+<circle cx="762" cy="452" r="10" fill="#0E7490"/><text class="tw" x="762" y="456" text-anchor="middle" style="font-size:10px">4</text>
+<rect class="bx" x="772" y="72" width="204" height="180" rx="9"/><text class="tb2" x="788" y="98">Who to follow</text>
+<circle class="ph" cx="806" cy="128" r="14"/><text class="t" x="830" y="126">Tahmid Al</text><text class="ts" x="830" y="142">Recruiter</text>
+<circle class="ph" cx="806" cy="176" r="14"/><text class="t" x="830" y="174">Priya Sen</text><text class="ts" x="830" y="190">Systems writer</text>
+<rect class="bx" x="788" y="212" width="172" height="26" rx="6"/><text class="ts" x="874" y="229" text-anchor="middle">See all suggestions</text>
+<text class="ts" x="440" y="602">cursor pagination — no duplicates when new posts arrive</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Two tabs only. Strictly chronological, no ranking algorithm in v1.</li>
+<li>2,000 characters, up to 4 images. Type and content validated server-side; EXIF stripped.</li>
+<li>PUBLIC or PRIVATE (author only). No followers-only tier in v1.</li>
+<li>Like and comment counts annotated in one query — no N+1.</li></ol>
+<div class="kv">Route /posts/<br>Access member<br>Module networking<br>Device desktop</div></div></div></div></section>
+
+<section id="w3"><div class="sheet" style="--c:var(--acid)">
+<div class="sh"><span class="n">W-03</span><h2>Job search &amp; filters</h2><span class="m">/jobs/</span><span class="m">Anonymous</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 580">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Posts   Articles   Jobs   Companies</text>
+<rect x="890" y="14" width="90" height="26" rx="6" fill="#4C7A0B"/><text class="tw" x="935" y="31" text-anchor="middle">Register</text>
+<text class="th" x="24" y="98">Find your next role</text><text class="ts" x="24" y="120">1,284 open roles · counts use the same filtered queryset</text>
+<rect class="bx" x="24" y="136" width="700" height="34" rx="7"/><text class="ts" x="40" y="158">backend, django, remote…</text>
+<rect x="736" y="136" width="90" height="34" rx="7" fill="#4C7A0B"/><text class="tw" x="781" y="158" text-anchor="middle">Search</text>
+<rect class="bx" x="24" y="192" width="230" height="360" rx="9"/><text class="tb2" x="40" y="218">Filters</text>
+<text class="ts" x="40" y="244">CATEGORY</text><rect class="bx" x="40" y="252" width="198" height="28" rx="6"/><text class="ts" x="52" y="271">Engineering ▾</text>
+<text class="ts" x="40" y="300">COUNTRY</text><rect class="bx" x="40" y="308" width="198" height="28" rx="6"/><text class="ts" x="52" y="327">Bangladesh ▾</text>
+<text class="ts" x="40" y="356">EMPLOYMENT TYPE</text>
+<rect x="40" y="364" width="94" height="22" rx="11" fill="#4C7A0B"/><text class="tw" x="87" y="379" text-anchor="middle" style="font-size:9.5px">FULL_TIME</text>
+<rect x="142" y="364" width="96" height="22" rx="11" class="bx"/><text class="ts" x="190" y="379" text-anchor="middle">CONTRACT</text>
+<text class="ts" x="40" y="410">WORKPLACE</text>
+<rect x="40" y="418" width="66" height="22" rx="11" class="bx"/><text class="ts" x="73" y="433" text-anchor="middle">ONSITE</text>
+<rect x="114" y="418" width="66" height="22" rx="11" class="bx"/><text class="ts" x="147" y="433" text-anchor="middle">REMOTE</text>
+<rect x="188" y="418" width="50" height="22" rx="11" fill="#4C7A0B"/><text class="tw" x="213" y="433" text-anchor="middle" style="font-size:9.5px">HYBRID</text>
+<rect class="bx" x="40" y="458" width="198" height="30" rx="6"/><text class="ts" x="52" y="478">Salary disclosed only</text><rect x="204" y="466" width="26" height="14" rx="7" class="ph"/>
+<rect class="bx" x="40" y="502" width="198" height="30" rx="6"/><text class="ts" x="139" y="522" text-anchor="middle">Clear all filters</text>
+<circle cx="266" cy="206" r="10" fill="#4C7A0B"/><text class="tw" x="266" y="210" text-anchor="middle" style="font-size:10px">1</text>
+<text class="ts" x="278" y="212">Newest   ·   Deadline soonest   ·   Salary high → low</text>
+<g><rect class="bx" x="278" y="228" width="698" height="98" rx="9"/><text class="tb2" x="296" y="256">Senior Backend Engineer</text>
+<text class="ts" x="296" y="276">Northwind Labs · Dhaka · HYBRID · FULL_TIME</text>
+<rect class="ph" x="296" y="288" width="500" height="8" rx="4"/>
+<rect x="296" y="302" width="150" height="20" rx="10" class="bx"/><text class="ts" x="371" y="316" text-anchor="middle">BDT 180k–240k / month</text>
+<rect x="454" y="302" width="110" height="20" rx="10" class="bx"/><text class="ts" x="509" y="316" text-anchor="middle">closes 12 Dec</text>
+<rect x="862" y="296" width="98" height="26" rx="6" fill="#4C7A0B"/><text class="tw" x="911" y="313" text-anchor="middle">View role</text></g>
+<g><rect class="bx" x="278" y="338" width="698" height="90" rx="9"/><text class="tb2" x="296" y="366">Product Designer</text>
+<text class="ts" x="296" y="386">Kite Studio · Remote · FULL_TIME · EUR 55k–70k / year</text>
+<rect class="ph" x="296" y="398" width="470" height="8" rx="4"/>
+<rect x="862" y="392" width="98" height="26" rx="6" fill="#4C7A0B"/><text class="tw" x="911" y="409" text-anchor="middle">View role</text></g>
+<g><rect class="bx" x="278" y="440" width="698" height="90" rx="9"/><text class="tb2" x="296" y="468">Data Analyst — Internship</text>
+<text class="ts" x="296" y="488">Meridian Health · Onsite · INTERNSHIP · salary not disclosed</text>
+<rect x="296" y="498" width="130" height="20" rx="10" fill="#FDF3E2" stroke="#A66300"/><text class="ts" x="361" y="512" text-anchor="middle" fill="#A66300">closes in 4 days</text>
+<rect x="862" y="494" width="98" height="26" rx="6" fill="#4C7A0B"/><text class="tw" x="911" y="511" text-anchor="middle">View role</text></g>
+<circle cx="960" cy="222" r="10" fill="#4C7A0B"/><text class="tw" x="960" y="226" text-anchor="middle" style="font-size:10px">2</text>
+<text class="ts" x="560" y="562">‹ Prev   [1]  2   3   …   Next ›</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Filter state lives in the URL so a search can be shared or bookmarked.</li>
+<li>Queryset: status OPEN ∧ deadline &gt; now() ∧ company ACTIVE. Expired jobs stay reachable by direct URL with a banner but never appear here.</li>
+<li>Result counts use the identical queryset — no leakage through numbers.</li></ol>
+<div class="kv">Route /jobs/<br>Access anonymous<br>Module recruitment<br>Device desktop</div></div></div></div></section>
+
+<section id="w4"><div class="sheet" style="--c:var(--acid)">
+<div class="sh"><span class="n">W-04</span><h2>Job detail &amp; apply</h2><span class="m">/jobs/&lt;id&gt;/apply/</span><span class="m">Member · transactional</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 580">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Feed   Articles   Jobs   Notifications</text>
+<text class="th" x="24" y="98">Senior Backend Engineer</text>
+<text class="ts" x="24" y="120">Northwind Labs · Dhaka, Bangladesh · HYBRID · FULL_TIME</text>
+<rect x="24" y="134" width="66" height="22" rx="11" fill="#F0F6E6" stroke="#4C7A0B"/><text class="ts" x="57" y="149" text-anchor="middle" fill="#4C7A0B">OPEN</text>
+<rect x="98" y="134" width="130" height="22" rx="11" class="bx"/><text class="ts" x="163" y="149" text-anchor="middle">closes 12 Dec 2026</text>
+<rect x="236" y="134" width="90" height="22" rx="11" class="bx"/><text class="ts" x="281" y="149" text-anchor="middle">3 vacancies</text>
+<rect x="334" y="134" width="180" height="22" rx="11" class="bx"/><text class="ts" x="424" y="149" text-anchor="middle">BDT 180k–240k / month</text>
+<text class="tb2" x="24" y="192">Description</text>
+<rect class="ph" x="24" y="204" width="620" height="8" rx="4"/><rect class="ph" x="24" y="220" width="590" height="8" rx="4"/><rect class="ph" x="24" y="236" width="610" height="8" rx="4"/>
+<text class="tb2" x="24" y="276">Responsibilities</text>
+<rect class="ph" x="24" y="288" width="620" height="8" rx="4"/><rect class="ph" x="24" y="304" width="560" height="8" rx="4"/>
+<text class="tb2" x="24" y="344">Required qualifications</text>
+<rect class="ph" x="24" y="356" width="620" height="8" rx="4"/><rect class="ph" x="24" y="372" width="540" height="8" rx="4"/>
+<rect class="bx" x="24" y="396" width="80" height="22" rx="11"/><text class="ts" x="64" y="411" text-anchor="middle">Django</text>
+<rect class="bx" x="112" y="396" width="66" height="22" rx="11"/><text class="ts" x="145" y="411" text-anchor="middle">DRF</text>
+<rect class="bx" x="186" y="396" width="96" height="22" rx="11"/><text class="ts" x="234" y="411" text-anchor="middle">PostgreSQL</text>
+<rect x="24" y="440" width="620" height="56" rx="8" fill="#EEF3FC" stroke="#1E4FD8"/>
+<text class="t" x="42" y="464" fill="#1E4FD8">ⓘ Applications close 12 December 2026, 23:59 UTC.</text>
+<text class="ts" x="42" y="484">The deadline and job status are re-checked inside the submission transaction.</text>
+<circle cx="656" cy="452" r="10" fill="#4C7A0B"/><text class="tw" x="656" y="456" text-anchor="middle" style="font-size:10px">1</text>
+<rect class="bx" x="676" y="80" width="300" height="330" rx="9"/><text class="tb2" x="694" y="108">Apply to this role</text>
+<text class="ts" x="694" y="128">one application per candidate</text>
+<text class="ts" x="694" y="158">RESUME VERSION</text>
+<rect class="bx" x="694" y="166" width="264" height="34" rx="6"/><text class="ts" x="706" y="187">Nadia_Rahman_Backend_2026.pdf ▾</text>
+<circle cx="964" cy="152" r="10" fill="#4C7A0B"/><text class="tw" x="964" y="156" text-anchor="middle" style="font-size:10px">2</text>
+<text class="ts" x="694" y="224">COVER LETTER (OPTIONAL)</text>
+<rect class="dash" x="694" y="232" width="264" height="72" rx="6"/><text class="ts" x="706" y="252">Up to 5,000 characters…</text>
+<rect x="694" y="316" width="264" height="34" rx="7" fill="#4C7A0B"/><text class="tw" x="826" y="338" text-anchor="middle">Submit application</text>
+<rect class="bx" x="694" y="358" width="264" height="30" rx="7"/><text class="ts" x="826" y="378" text-anchor="middle">Manage resumes</text>
+<rect x="676" y="424" width="300" height="72" rx="8" fill="#FDF3E2" stroke="#A66300"/>
+<text class="t" x="694" y="448" fill="#A66300">⚠ You cannot edit a submitted</text><text class="t" x="694" y="466" fill="#A66300">application. Withdraw instead —</text>
+<text class="t" x="694" y="484" fill="#A66300">and withdrawal is terminal.</text>
+<circle cx="964" cy="418" r="10" fill="#4C7A0B"/><text class="tw" x="964" y="422" text-anchor="middle" style="font-size:10px">3</text>
+<text class="ts" x="24" y="540">Failure paths → 409 closed / expired / duplicate · 403 suspended account · 404 job not visible</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Server re-verifies OPEN ∧ deadline inside <code>transaction.atomic()</code> with <code>select_for_update()</code> on the job row.</li>
+<li>The chosen resume version is pinned to the application forever — replacing the default later changes nothing.</li>
+<li>Duplicate application returns 409 from the database constraint, not a racy pre-check.</li>
+<li>Visitors see a sign-in prompt in place of the submit button — never a hidden control.</li></ol>
+<div class="kv">Route /jobs/&lt;id&gt;/apply/<br>Access member ACTIVE<br>Module recruitment<br>Device desktop</div></div></div></div></section>
+
+<section id="w5"><div class="sheet" style="--c:var(--blue)">
+<div class="sh"><span class="n">W-05</span><h2>My applications &amp; status history</h2><span class="m">/me/applications/</span><span class="m">Owner only</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 520">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Feed   Articles   Jobs   Notifications</text>
+<text class="th" x="24" y="96">My applications</text><text class="ts" x="24" y="118">5 total · you can only ever see your own</text>
+<text class="tb2" x="24" y="156">All · 5</text><line x1="24" y1="164" x2="76" y2="164" stroke="#1E4FD8" stroke-width="2.5"/>
+<text class="ts" x="100" y="156">Active · 3</text><text class="ts" x="180" y="156">Closed · 2</text>
+<rect class="bx" x="24" y="180" width="580" height="290" rx="9"/>
+<rect class="sf" x="24" y="180" width="580" height="32"/><text class="ts" x="40" y="201">ROLE</text><text class="ts" x="240" y="201">COMPANY</text>
+<text class="ts" x="366" y="201">SUBMITTED</text><text class="ts" x="452" y="201">STATUS</text><text class="ts" x="556" y="201">ACTION</text>
+<line class="ln" x1="24" y1="212" x2="604" y2="212"/>
+<text class="t" x="40" y="238">Senior Backend Eng.</text><text class="ts" x="240" y="238">Northwind Labs</text><text class="ts" x="366" y="238">12 Nov</text>
+<rect x="446" y="224" width="98" height="20" rx="5" fill="#EEF3FC" stroke="#1E4FD8"/><text class="ts" x="495" y="238" text-anchor="middle" fill="#1E4FD8">UNDER_REVIEW</text>
+<text class="ts" x="556" y="238" fill="#C42B2B">Withdraw</text><line class="ln" x1="24" y1="252" x2="604" y2="252"/>
+<text class="t" x="40" y="278">Product Designer</text><text class="ts" x="240" y="278">Kite Studio</text><text class="ts" x="366" y="278">08 Nov</text>
+<rect x="446" y="264" width="98" height="20" rx="5" class="bx"/><text class="ts" x="495" y="278" text-anchor="middle">SUBMITTED</text>
+<text class="ts" x="556" y="278" fill="#C42B2B">Withdraw</text><line class="ln" x1="24" y1="292" x2="604" y2="292"/>
+<text class="t" x="40" y="318">Data Analyst</text><text class="ts" x="240" y="318">Meridian Health</text><text class="ts" x="366" y="318">21 Oct</text>
+<rect x="446" y="304" width="98" height="20" rx="5" fill="#F0F6E6" stroke="#4C7A0B"/><text class="ts" x="495" y="318" text-anchor="middle" fill="#4C7A0B">SHORTLISTED</text>
+<text class="ts" x="556" y="318">—</text><line class="ln" x1="24" y1="332" x2="604" y2="332"/>
+<text class="t" x="40" y="358">Platform Engineer</text><text class="ts" x="240" y="358">Orbit Systems</text><text class="ts" x="366" y="358">02 Oct</text>
+<rect x="446" y="344" width="98" height="20" rx="5" fill="#FBEDED" stroke="#C42B2B"/><text class="ts" x="495" y="358" text-anchor="middle" fill="#C42B2B">REJECTED</text>
+<text class="ts" x="556" y="358">—</text><line class="ln" x1="24" y1="372" x2="604" y2="372"/>
+<text class="t" x="40" y="398">Junior Developer</text><text class="ts" x="240" y="398">Kite Studio</text><text class="ts" x="366" y="398">14 Sep</text>
+<rect x="446" y="384" width="98" height="20" rx="5" class="sf"/><text class="ts" x="495" y="398" text-anchor="middle">WITHDRAWN</text>
+<text class="ts" x="556" y="398">—</text>
+<text class="ts" x="240" y="446">‹ Prev   [1]   Next ›</text>
+<circle cx="616" cy="194" r="10" fill="#1E4FD8"/><text class="tw" x="616" y="198" text-anchor="middle" style="font-size:10px">1</text>
+<rect x="636" y="180" width="340" height="290" rx="9" fill="#fff" stroke="#1E4FD8" stroke-width="1.8"/>
+<rect x="636" y="180" width="340" height="34" rx="9" fill="#EEF3FC"/><text class="tb2" x="654" y="203">▸ Senior Backend Engineer</text>
+<rect x="654" y="226" width="110" height="22" rx="11" fill="#EEF3FC" stroke="#1E4FD8"/><text class="ts" x="709" y="241" text-anchor="middle" fill="#1E4FD8">UNDER_REVIEW</text>
+<text class="ts" x="654" y="268">Northwind Labs · submitted 12 Nov, 14:22 UTC</text>
+<text class="ts" x="654" y="296">RESUME SUBMITTED</text><rect class="bx" x="654" y="304" width="304" height="30" rx="6"/>
+<text class="ts" x="666" y="324">Nadia_Rahman_Backend_2026.pdf (pinned)</text>
+<circle cx="964" cy="290" r="10" fill="#1E4FD8"/><text class="tw" x="964" y="294" text-anchor="middle" style="font-size:10px">2</text>
+<text class="tb2" x="654" y="360">Status history</text>
+<text class="t" x="654" y="384">SUBMITTED → UNDER_REVIEW</text><text class="ts" x="654" y="400">Tahmid Al (recruiter) · 14 Nov, 09:10</text>
+<text class="t" x="654" y="424">— → SUBMITTED</text><text class="ts" x="654" y="440">you · 12 Nov, 14:22</text>
+<circle cx="964" cy="352" r="10" fill="#1E4FD8"/><text class="tw" x="964" y="356" text-anchor="middle" style="font-size:10px">3</text>
+<text class="ts" x="24" y="500">Withdraw is offered only from SUBMITTED or UNDER_REVIEW. Employer-only notes are never exposed to the candidate.</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Candidates see only their own applications — enforced in the queryset, not the template.</li>
+<li>The resume FK pins the exact submitted version; it survives later replacement or removal.</li>
+<li>History renders from ApplicationStatusHistory: from → to, actor, timestamp.</li>
+<li>Withdrawal is terminal and blocks re-application to the same job in v1.</li></ol>
+<div class="kv">Route /me/applications/<br>Access owner only<br>Module recruitment<br>Device desktop</div></div></div></div></section>
+
+<section id="w6"><div class="sheet" style="--c:var(--acid)">
+<div class="sh"><span class="n">W-06</span><h2>Resume manager</h2><span class="m">/me/resumes/</span><span class="m">Owner only · private storage</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 480">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Feed   Articles   Jobs   Notifications</text>
+<text class="th" x="24" y="96">Your resumes</text><text class="ts" x="24" y="118">PDF only · ≤ 5 MB · maximum 5 versions</text>
+<rect class="dash" x="24" y="136" width="952" height="76" rx="9"/>
+<text class="t" x="500" y="170" text-anchor="middle">Drop a PDF here, or click to browse</text>
+<text class="ts" x="500" y="192" text-anchor="middle">magic-byte + parser validation · UUID filename · stored outside MEDIA_ROOT</text>
+<circle cx="960" cy="150" r="10" fill="#4C7A0B"/><text class="tw" x="960" y="154" text-anchor="middle" style="font-size:10px">1</text>
+<rect class="bx" x="24" y="228" width="400" height="32" rx="6"/><text class="ts" x="40" y="249">Label: Backend roles — 2026</text>
+<rect x="436" y="228" width="140" height="32" rx="7" fill="#4C7A0B"/><text class="tw" x="506" y="249" text-anchor="middle">Upload version</text>
+<rect class="bx" x="24" y="278" width="952" height="150" rx="9"/>
+<rect class="sf" x="24" y="278" width="952" height="30"/><text class="ts" x="40" y="298">LABEL</text><text class="ts" x="230" y="298">FILE</text>
+<text class="ts" x="520" y="298">SIZE</text><text class="ts" x="600" y="298">DEFAULT</text><text class="ts" x="700" y="298">USED BY</text><text class="ts" x="850" y="298">ACTIONS</text>
+<line class="ln" x1="24" y1="308" x2="976" y2="308"/>
+<text class="t" x="40" y="332">Backend 2026</text><text class="ts" x="230" y="332">Nadia_Rahman_Backend_2026.pdf</text><text class="ts" x="520" y="332">412 KB</text>
+<text class="ts" x="600" y="332" fill="#4C7A0B">★ default</text><text class="ts" x="700" y="332">2 applications</text><text class="ts" x="850" y="332">Set default · Remove</text>
+<line class="ln" x1="24" y1="346" x2="976" y2="346"/>
+<text class="t" x="40" y="370">General CV</text><text class="ts" x="230" y="370">Nadia_Rahman_CV.pdf</text><text class="ts" x="520" y="370">388 KB</text>
+<text class="ts" x="600" y="370">—</text><text class="ts" x="700" y="370">1 application</text><text class="ts" x="850" y="370">Set default · Remove</text>
+<line class="ln" x1="24" y1="384" x2="976" y2="384"/>
+<text class="t" x="40" y="408">Design portfolio</text><text class="ts" x="230" y="408">Nadia_Design.pdf</text><text class="ts" x="520" y="408">1.1 MB</text>
+<text class="ts" x="600" y="408">—</text><text class="ts" x="700" y="408">not used</text><text class="ts" x="850" y="408">Set default · Remove</text>
+<circle cx="960" cy="292" r="10" fill="#4C7A0B"/><text class="tw" x="960" y="296" text-anchor="middle" style="font-size:10px">2</text>
+<rect x="24" y="440" width="952" height="30" rx="7" fill="#FDF3E2" stroke="#A66300"/>
+<text class="ts" x="40" y="460" fill="#A66300">⚠ “Remove” hides a version from the picker. Files referenced by an application are retained (on_delete = PROTECT) and stay readable by that employer.</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>A Resume row is an immutable file version. “Replace” uploads a new row and moves the default flag.</li>
+<li>Exactly one default per owner, enforced by a partial unique index.</li>
+<li>Private files are never served from a guessable media URL. Every download passes an authorised view and is audited.</li></ol>
+<div class="kv">Route /me/resumes/<br>Access owner only<br>Module recruitment<br>Device desktop</div></div></div></div></section>
+
+<section id="w7"><div class="sheet" style="--c:var(--amber)">
+<div class="sh"><span class="n">W-07</span><h2>Employer — company job list</h2><span class="m">/c/&lt;slug&gt;/jobs/</span><span class="m">OWNER or RECRUITER</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 500">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Overview   Jobs   Applications   Members</text>
+<rect x="740" y="14" width="140" height="26" rx="6" class="bx"/><text class="ts" x="810" y="31" text-anchor="middle">Northwind Labs ▾</text>
+<rect x="890" y="14" width="90" height="26" rx="6" fill="#A66300"/><text class="tw" x="935" y="31" text-anchor="middle">＋ New job</text>
+<circle cx="726" cy="27" r="10" fill="#A66300"/><text class="tw" x="726" y="31" text-anchor="middle" style="font-size:10px">1</text>
+<text class="th" x="24" y="96">Jobs · Northwind Labs</text><text class="ts" x="24" y="118">14 open · 3 drafts · 6 closed</text>
+<rect x="24" y="134" width="60" height="24" rx="12" class="bx"/><text class="ts" x="54" y="150" text-anchor="middle">All</text>
+<rect x="92" y="134" width="70" height="24" rx="12" class="bx"/><text class="ts" x="127" y="150" text-anchor="middle">Draft</text>
+<rect x="170" y="134" width="70" height="24" rx="12" fill="#A66300"/><text class="tw" x="205" y="150" text-anchor="middle">Open</text>
+<rect x="248" y="134" width="76" height="24" rx="12" class="bx"/><text class="ts" x="286" y="150" text-anchor="middle">Closed</text>
+<rect x="332" y="134" width="80" height="24" rx="12" class="bx"/><text class="ts" x="372" y="150" text-anchor="middle">Expired</text>
+<rect class="bx" x="24" y="176" width="952" height="256" rx="9"/>
+<rect class="sf" x="24" y="176" width="952" height="30"/><text class="ts" x="40" y="196">☐</text><text class="ts" x="70" y="196">TITLE</text>
+<text class="ts" x="330" y="196">STATUS</text><text class="ts" x="470" y="196">DEADLINE</text><text class="ts" x="600" y="196">APPS</text><text class="ts" x="680" y="196">ACTIONS</text>
+<line class="ln" x1="24" y1="206" x2="976" y2="206"/>
+<text class="ts" x="40" y="230">☐</text><text class="t" x="70" y="230">Senior Backend Engineer</text>
+<rect x="324" y="216" width="60" height="20" rx="5" fill="#F0F6E6" stroke="#4C7A0B"/><text class="ts" x="354" y="230" text-anchor="middle" fill="#4C7A0B">OPEN</text>
+<text class="ts" x="470" y="230">12 Dec 2026</text><text class="ts" x="600" y="230">23</text><text class="ts" x="680" y="230">Edit · Close</text>
+<line class="ln" x1="24" y1="244" x2="976" y2="244"/>
+<text class="ts" x="40" y="268">☐</text><text class="t" x="70" y="268">Data Analyst (Intern)</text>
+<rect x="324" y="254" width="120" height="20" rx="5" fill="#FDF3E2" stroke="#A66300"/><text class="ts" x="384" y="268" text-anchor="middle" fill="#A66300">EXPIRED (derived)</text>
+<text class="ts" x="470" y="268">04 Nov 2026</text><text class="ts" x="600" y="268">48</text><text class="ts" x="680" y="268">Extend deadline · Reopen</text>
+<line class="ln" x1="24" y1="282" x2="976" y2="282"/>
+<text class="ts" x="40" y="306">☐</text><text class="t" x="70" y="306">Frontend Engineer</text>
+<rect x="324" y="292" width="66" height="20" rx="5" class="sf"/><text class="ts" x="357" y="306" text-anchor="middle">DRAFT</text>
+<text class="ts" x="470" y="306">—</text><text class="ts" x="600" y="306">0</text><text class="ts" x="680" y="306">Edit · Publish · Delete</text>
+<line class="ln" x1="24" y1="320" x2="976" y2="320"/>
+<text class="ts" x="40" y="344">☐</text><text class="t" x="70" y="344">QA Engineer</text>
+<rect x="324" y="330" width="70" height="20" rx="5" class="bx"/><text class="ts" x="359" y="344" text-anchor="middle">CLOSED</text>
+<text class="ts" x="470" y="344">21 Oct 2026</text><text class="ts" x="600" y="344">35</text><text class="ts" x="680" y="344">Reopen (needs future deadline)</text>
+<line class="ln" x1="24" y1="358" x2="976" y2="358"/>
+<text class="ts" x="40" y="382">☐</text><text class="t" x="70" y="382">DevOps Engineer</text>
+<rect x="324" y="368" width="80" height="20" rx="5" fill="#FBEDED" stroke="#C42B2B"/><text class="ts" x="364" y="382" text-anchor="middle" fill="#C42B2B">REMOVED</text>
+<text class="ts" x="470" y="382">—</text><text class="ts" x="600" y="382">7</text><text class="ts" x="680" y="382">Removed by moderation · Appeal</text>
+<circle cx="960" cy="252" r="10" fill="#A66300"/><text class="tw" x="960" y="256" text-anchor="middle" style="font-size:10px">2</text>
+<rect class="bx" x="24" y="446" width="140" height="28" rx="6"/><text class="ts" x="94" y="465" text-anchor="middle">Close selected</text>
+<text class="ts" x="180" y="465">Bulk actions re-check policy per object — never a blanket update.</text>
+<circle cx="176" cy="440" r="10" fill="#A66300"/><text class="tw" x="176" y="444" text-anchor="middle" style="font-size:10px">3</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Company switcher appears whenever the user holds more than one ACTIVE membership. Company comes from the URL slug.</li>
+<li>“Expired” is a computed label (<code>deadline ≤ now()</code>) — there is no stored EXPIRED status and no cron job.</li>
+<li>Membership is re-checked on every request; revocation removes access immediately.</li></ol>
+<div class="kv">Route /c/&lt;slug&gt;/jobs/<br>Access OWNER | RECRUITER<br>Module recruitment<br>Device desktop</div></div></div></div></section>
+
+<section id="w8"><div class="sheet" style="--c:var(--amber)">
+<div class="sh"><span class="n">W-08</span><h2>Applicant detail &amp; status update</h2><span class="m">/c/&lt;slug&gt;/applications/&lt;id&gt;/</span><span class="m">Own company only</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 560">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Overview   Jobs   Applications   Members</text>
+<text class="th" x="24" y="96">Nadia Rahman</text>
+<text class="ts" x="24" y="118">Senior Backend Engineer · submitted 12 Nov 2026, 14:22 UTC</text>
+<rect x="24" y="132" width="112" height="22" rx="11" fill="#EEF3FC" stroke="#1E4FD8"/><text class="ts" x="80" y="147" text-anchor="middle" fill="#1E4FD8">UNDER_REVIEW</text>
+<rect x="144" y="132" width="90" height="22" rx="11" class="bx"/><text class="ts" x="189" y="147" text-anchor="middle">@nadia_r</text>
+<rect class="bx" x="24" y="172" width="620" height="106" rx="9"/><text class="tb2" x="42" y="198">Public profile summary</text>
+<text class="ts" x="42" y="218">private fields — email, phone, settings — are never shown to employers</text>
+<rect class="ph" x="42" y="230" width="560" height="8" rx="4"/>
+<rect class="bx" x="42" y="248" width="70" height="20" rx="10"/><text class="ts" x="77" y="262" text-anchor="middle">Django</text>
+<rect class="bx" x="120" y="248" width="90" height="20" rx="10"/><text class="ts" x="165" y="262" text-anchor="middle">PostgreSQL</text>
+<circle cx="656" cy="186" r="10" fill="#A66300"/><text class="tw" x="656" y="190" text-anchor="middle" style="font-size:10px">1</text>
+<rect class="bx" x="24" y="294" width="620" height="96" rx="9"/><text class="tb2" x="42" y="320">Submitted resume</text>
+<text class="ts" x="42" y="340">version pinned at submission · immutable</text>
+<text class="t" x="42" y="366">Nadia_Rahman_Backend_2026.pdf · 412 KB</text>
+<rect x="440" y="348" width="186" height="28" rx="6" fill="#A66300"/><text class="tw" x="533" y="367" text-anchor="middle">⤓ Download (audited)</text>
+<circle cx="656" cy="308" r="10" fill="#A66300"/><text class="tw" x="656" y="312" text-anchor="middle" style="font-size:10px">2</text>
+<rect class="bx" x="24" y="406" width="620" height="80" rx="9"/><text class="tb2" x="42" y="432">Cover letter</text>
+<rect class="ph" x="42" y="444" width="560" height="8" rx="4"/><rect class="ph" x="42" y="460" width="500" height="8" rx="4"/>
+<text class="tb2" x="24" y="516">Status history</text><text class="ts" x="24" y="538">SUBMITTED → UNDER_REVIEW · Tahmid Al · 14 Nov 09:10 · “Strong Django background”</text>
+<rect x="676" y="172" width="300" height="314" rx="9" fill="#fff" stroke="#A66300" stroke-width="1.8"/>
+<rect x="676" y="172" width="300" height="34" rx="9" fill="#FDF3E2"/><text class="tb2" x="694" y="195">Update status</text>
+<text class="ts" x="694" y="230">CURRENT STATUS (READ-ONLY)</text><rect class="sf" x="694" y="238" width="264" height="30" rx="6"/><text class="ts" x="706" y="258">UNDER_REVIEW</text>
+<text class="ts" x="694" y="290">MOVE TO</text><rect class="bx" x="694" y="298" width="264" height="30" rx="6"/><text class="ts" x="706" y="318">SHORTLISTED ▾</text>
+<circle cx="964" cy="284" r="10" fill="#A66300"/><text class="tw" x="964" y="288" text-anchor="middle" style="font-size:10px">3</text>
+<text class="ts" x="694" y="350">REASON (OPTIONAL)</text><rect class="dash" x="694" y="358" width="264" height="46" rx="6"/><text class="ts" x="706" y="378">Stored in history…</text>
+<rect x="694" y="416" width="264" height="32" rx="7" fill="#A66300"/><text class="tw" x="826" y="437" text-anchor="middle">Commit transition</text>
+<rect class="bx" x="694" y="454" width="264" height="26" rx="6"/><text class="ts" x="826" y="472" text-anchor="middle">Refresh state</text>
+<rect x="676" y="500" width="300" height="46" rx="8" fill="#FBEDED" stroke="#C42B2B"/>
+<text class="ts" x="694" y="518" fill="#C42B2B">⚠ WITHDRAWN is not selectable — only</text><text class="ts" x="694" y="534" fill="#C42B2B">the candidate may withdraw.</text>
+<circle cx="964" cy="494" r="10" fill="#A66300"/><text class="tw" x="964" y="498" text-anchor="middle" style="font-size:10px">4</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Employer sees the public profile, the submitted resume and the cover letter — nothing else.</li>
+<li>Resume download is permission-checked per request and written to the audit log.</li>
+<li>Client sends <code>expected_status</code>; a stale value returns 409 with the current state. Row lock prevents lost updates.</li>
+<li>Employers can never set WITHDRAWN. Illegal transitions are rejected by the state machine.</li></ol>
+<div class="kv">Route /c/&lt;slug&gt;/applications/&lt;id&gt;/<br>Access OWNER | RECRUITER<br>Module recruitment<br>Device desktop</div></div></div></div></section>
+
+<section id="w9"><div class="sheet" style="--c:var(--red)">
+<div class="sh"><span class="n">W-09</span><h2>Admin — moderation queue</h2><span class="m">/moderation/</span><span class="m">Platform admin only</span></div>
+<div class="wf"><div class="scroll"><svg viewBox="0 0 1000 520">
+<rect class="sf" x="0" y="0" width="1000" height="52"/><text class="tb2" x="24" y="32">CareerConnect</text>
+<text class="ts" x="200" y="32">Overview   Moderation   Users   Companies   Audit</text>
+<rect x="856" y="14" width="124" height="26" rx="6" class="bx"/><text class="ts" x="918" y="31" text-anchor="middle">Django admin ↗</text>
+<text class="th" x="24" y="96">Moderation queue</text><text class="ts" x="24" y="118">12 open reports · 3 in review</text>
+<g><rect class="bx" x="24" y="132" width="228" height="66" rx="8"/><text class="ts" x="40" y="152">OPEN REPORTS</text><text class="th" x="40" y="182">12</text></g>
+<g><rect class="bx" x="264" y="132" width="228" height="66" rx="8"/><text class="ts" x="280" y="152">IN REVIEW</text><text class="th" x="280" y="182">3</text></g>
+<g><rect class="bx" x="504" y="132" width="228" height="66" rx="8"/><text class="ts" x="520" y="152">RESOLVED TODAY</text><text class="th" x="520" y="182">21</text></g>
+<g><rect class="bx" x="744" y="132" width="232" height="66" rx="8"/><text class="ts" x="760" y="152">SUSPENDED USERS</text><text class="th" x="760" y="182">4</text></g>
+<text class="tb2" x="24" y="234">Open · 12</text><line x1="24" y1="242" x2="94" y2="242" stroke="#C42B2B" stroke-width="2.5"/>
+<text class="ts" x="118" y="234">In review · 3</text><text class="ts" x="212" y="234">Resolved</text><text class="ts" x="286" y="234">Dismissed</text>
+<rect class="bx" x="24" y="256" width="580" height="200" rx="9"/>
+<rect class="sf" x="24" y="256" width="580" height="30"/><text class="ts" x="40" y="276">TARGET</text><text class="ts" x="230" y="276">TYPE</text>
+<text class="ts" x="320" y="276">REASON</text><text class="ts" x="430" y="276">AGE</text><text class="ts" x="500" y="276">ACTION</text>
+<line class="ln" x1="24" y1="286" x2="604" y2="286"/>
+<text class="t" x="40" y="310">“Guaranteed visa job”</text><text class="ts" x="230" y="310">JOB</text><text class="ts" x="320" y="310">fraud</text><text class="ts" x="430" y="310">2h</text><text class="ts" x="500" y="310" fill="#C42B2B">Review</text>
+<line class="ln" x1="24" y1="324" x2="604" y2="324"/>
+<text class="t" x="40" y="348">Spam comment ×4</text><text class="ts" x="230" y="348">COMMENT</text><text class="ts" x="320" y="348">spam</text><text class="ts" x="430" y="348">5h</text><text class="ts" x="500" y="348" fill="#C42B2B">Review</text>
+<line class="ln" x1="24" y1="362" x2="604" y2="362"/>
+<text class="t" x="40" y="386">Impersonating a company</text><text class="ts" x="230" y="386">COMPANY</text><text class="ts" x="320" y="386">impersonation</text><text class="ts" x="430" y="386">1d</text><text class="ts" x="500" y="386" fill="#C42B2B">Review</text>
+<line class="ln" x1="24" y1="400" x2="604" y2="400"/>
+<text class="t" x="40" y="424">Harassment in comments</text><text class="ts" x="230" y="424">COMMENT</text><text class="ts" x="320" y="424">harassment</text><text class="ts" x="430" y="424">1d</text><text class="ts" x="500" y="424" fill="#C42B2B">Review</text>
+<circle cx="616" cy="270" r="10" fill="#C42B2B"/><text class="tw" x="616" y="274" text-anchor="middle" style="font-size:10px">1</text>
+<rect x="636" y="256" width="340" height="230" rx="9" fill="#fff" stroke="#C42B2B" stroke-width="1.8"/>
+<rect x="636" y="256" width="340" height="34" rx="9" fill="#FBEDED"/><text class="tb2" x="654" y="279">Report #482 · JOB</text>
+<text class="ts" x="654" y="312">Target: “Guaranteed visa job” · job #2231</text>
+<text class="ts" x="654" y="340">ACTION</text><rect class="bx" x="654" y="348" width="304" height="28" rx="6"/><text class="ts" x="666" y="367">Remove from public view ▾</text>
+<text class="ts" x="654" y="398">REASON (REQUIRED)</text><rect class="dash" x="654" y="406" width="304" height="34" rx="6"/><text class="ts" x="666" y="427">Stored on report + audit log</text>
+<circle cx="964" cy="392" r="10" fill="#C42B2B"/><text class="tw" x="964" y="396" text-anchor="middle" style="font-size:10px">2</text>
+<rect x="654" y="450" width="140" height="26" rx="6" fill="#C42B2B"/><text class="tw" x="724" y="468" text-anchor="middle">Remove job</text>
+<rect x="802" y="450" width="156" height="26" rx="6" class="bx"/><text class="ts" x="880" y="468" text-anchor="middle">Dismiss report</text>
+<text class="ts" x="24" y="490">Admins remove and restore — they never edit another author’s body. Every action writes an immutable AuditLog row.</text>
+<circle cx="14" cy="486" r="10" fill="#C42B2B"/><text class="tw" x="14" y="490" text-anchor="middle" style="font-size:10px">3</text>
+</svg></div>
+<div class="notes"><h4>Annotations</h4><ol>
+<li>Only three custom admin screens exist; Django admin handles taxonomy, browsing and CRUD.</li>
+<li>A reason is mandatory. It is stored on the report and in the audit log.</li>
+<li>Removal sets status REMOVED and is reversible. Editing another user's content is not permitted at all.</li></ol>
+<div class="kv">Route /moderation/<br>Access admin flag<br>Module moderation<br>Device desktop</div></div></div></div></section>
+
+<section id="access"><div class="sheet" style="--c:var(--violet)">
+<div class="sh"><span class="n">04</span><h2>Visibility &amp; access matrix</h2><span class="m">enforced server-side</span></div>
+<div class="pad" style="overflow-x:auto">
+<table><thead><tr><th>Resource / action</th><th>Visitor</th><th>Member</th><th>Employer</th><th>Admin</th></tr></thead><tbody>
+<tr><td>View public post / published article / open job</td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Create post / article</td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Edit own post / article</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>Edit another user's post / article</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td></tr>
+<tr><td>Remove / restore any content</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill mod">MOD</span></td></tr>
+<tr><td>Like / comment / follow</td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Delete own comment</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>View own draft / unpublished article</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>Bookmark article</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>Create company</td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Edit company profile</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill com">OWNER</span></td><td><span class="pill no">NO</span></td></tr>
+<tr><td>Manage company members</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill com">OWNER</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Create / edit / publish / close job</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill com">COMPANY</span></td><td><span class="pill no">NO</span></td></tr>
+<tr><td>View company drafts and closed jobs</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill com">COMPANY</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Submit application</td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>View own applications</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>View company applications</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill com">COMPANY</span></td><td><span class="pill adm">YES*</span></td></tr>
+<tr><td>Change application status</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill com">COMPANY</span></td><td><span class="pill adm">YES*</span></td></tr>
+<tr><td>Withdraw own application</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>Manage own resumes</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td><td><span class="pill own">OWN</span></td></tr>
+<tr><td>View submitted resume</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill com">COMPANY</span></td><td><span class="pill adm">YES*</span></td></tr>
+<tr><td>View candidate private fields</td><td><span class="pill no">NO</span></td><td><span class="pill own">OWN</span></td><td><span class="pill no">NO</span></td><td><span class="pill adm">YES*</span></td></tr>
+<tr><td>Create report</td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>Resolve reports / suspend users / manage taxonomy</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td></tr>
+<tr><td>View audit log</td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill no">NO</span></td><td><span class="pill yes">YES</span></td></tr>
+</tbody></table></div>
+<div class="note"><b>YES*</b> = audited support access requiring a recorded reason. <b>MOD</b> = remove / restore only, never edit body.
+Admins are ordinary members too, so <b>OWN</b> in the admin column means "as a member", not "over everyone's records".
+Every page, endpoint and object enforces the applicable rule in code — hiding a link is not security.</div>
+</div></section>
+
+<section id="code"><div class="sheet" style="--c:var(--teal)">
+<div class="sh"><span class="n">05</span><h2>Schema export — DBML</h2><span class="m">paste into dbdiagram.io</span>
+<button class="nop" onclick="navigator.clipboard.writeText(document.getElementById('dbml').textContent).then(()=>this.textContent='✓ Copied')">⧉ Copy</button></div>
+<pre id="dbml">// CareerConnect — paste this whole block into https://dbdiagram.io
+Project CareerConnect { database_type: 'PostgreSQL' }
+
+Table User { id bigint [pk] email varchar [unique] password varchar account_status varchar is_staff bool date_joined timestamp }
+Table UserProfile { id bigint [pk] user_id bigint [unique] handle varchar [unique] display_name varchar headline varchar profile_visibility varchar }
+Table Education { id bigint [pk] user_id bigint institution varchar degree varchar start_date date }
+Table Experience { id bigint [pk] user_id bigint company_name varchar title varchar is_current bool }
+Table Skill { id bigint [pk] name varchar [unique] slug varchar [unique] }
+Table UserSkill { id bigint [pk] user_id bigint skill_id bigint }
+Table Post { id bigint [pk] author_id bigint body varchar visibility varchar status varchar created_at timestamp }
+Table PostImage { id bigint [pk] post_id bigint image varchar thumbnail varchar order smallint }
+Table Follow { id bigint [pk] follower_id bigint followed_id bigint }
+Table Comment { id bigint [pk] author_id bigint post_id bigint [null] article_id bigint [null] body varchar status varchar }
+Table Like { id bigint [pk] user_id bigint post_id bigint [null] article_id bigint [null] }
+Table Article { id bigint [pk] author_id bigint title varchar slug varchar [unique] category_id bigint status varchar published_at timestamp }
+Table ArticleCategory { id bigint [pk] name varchar [unique] slug varchar [unique] }
+Table Tag { id bigint [pk] name varchar [unique] slug varchar [unique] }
+Table ArticleTag { id bigint [pk] article_id bigint tag_id bigint }
+Table Bookmark { id bigint [pk] user_id bigint article_id bigint }
+Table Company { id bigint [pk] name varchar slug varchar [unique] status varchar industry varchar created_by_id bigint }
+Table CompanyMembership { id bigint [pk] company_id bigint user_id bigint role varchar status varchar }
+Table JobCategory { id bigint [pk] name varchar [unique] slug varchar [unique] }
+Table Job { id bigint [pk] company_id bigint title varchar category_id bigint status varchar deadline timestamp employment_type varchar workplace_type varchar salary_min int salary_max int }
+Table Resume { id bigint [pk] owner_id bigint file varchar label varchar is_default bool is_deleted bool }
+Table JobApplication { id bigint [pk] job_id bigint applicant_id bigint resume_id bigint cover_letter varchar status varchar submitted_at timestamp }
+Table ApplicationStatusHistory { id bigint [pk] application_id bigint from_status varchar to_status varchar actor_id bigint reason varchar created_at timestamp }
+Table Report { id bigint [pk] reporter_id bigint target_type varchar target_id bigint status varchar reviewed_by_id bigint [null] }
+Table AuditLog { id bigint [pk] actor_id bigint action varchar target_type varchar target_id bigint reason varchar created_at timestamp }
+Table Notification { id bigint [pk] recipient_id bigint actor_id bigint [null] verb varchar target_type varchar target_id bigint read_at timestamp }
+
+Ref: UserProfile.user_id - User.id [delete: cascade]
+Ref: Education.user_id > User.id [delete: cascade]
+Ref: Experience.user_id > User.id [delete: cascade]
+Ref: UserSkill.user_id > User.id [delete: cascade]
+Ref: UserSkill.skill_id > Skill.id [delete: restrict]
+Ref: Post.author_id > User.id [delete: restrict]
+Ref: PostImage.post_id > Post.id [delete: cascade]
+Ref: Follow.follower_id > User.id [delete: cascade]
+Ref: Follow.followed_id > User.id [delete: cascade]
+Ref: Comment.author_id > User.id [delete: restrict]
+Ref: Comment.post_id > Post.id [delete: cascade]
+Ref: Comment.article_id > Article.id [delete: cascade]
+Ref: Like.user_id > User.id [delete: cascade]
+Ref: Like.post_id > Post.id [delete: cascade]
+Ref: Like.article_id > Article.id [delete: cascade]
+Ref: Article.author_id > User.id [delete: restrict]
+Ref: Article.category_id > ArticleCategory.id [delete: restrict]
+Ref: ArticleTag.article_id > Article.id [delete: cascade]
+Ref: ArticleTag.tag_id > Tag.id [delete: cascade]
+Ref: Bookmark.user_id > User.id [delete: cascade]
+Ref: Bookmark.article_id > Article.id [delete: cascade]
+Ref: Company.created_by_id > User.id [delete: restrict]
+Ref: CompanyMembership.company_id > Company.id [delete: restrict]
+Ref: CompanyMembership.user_id > User.id [delete: restrict]
+Ref: Job.company_id > Company.id [delete: restrict]
+Ref: Job.category_id > JobCategory.id [delete: restrict]
+Ref: Resume.owner_id > User.id [delete: restrict]
+Ref: JobApplication.job_id > Job.id [delete: restrict]
+Ref: JobApplication.applicant_id > User.id [delete: restrict]
+Ref: JobApplication.resume_id > Resume.id [delete: restrict]
+Ref: ApplicationStatusHistory.application_id > JobApplication.id [delete: cascade]
+Ref: ApplicationStatusHistory.actor_id > User.id [delete: restrict]
+Ref: Report.reporter_id > User.id [delete: restrict]
+Ref: Report.reviewed_by_id > User.id [delete: restrict]
+Ref: AuditLog.actor_id > User.id [delete: restrict]
+Ref: Notification.recipient_id > User.id [delete: cascade]
+Ref: Notification.actor_id > User.id [delete: restrict]</pre>
+<div class="note"><b>dbdiagram.io</b> renders this instantly and exports PNG / PDF / SQL. <b>dbdocs.io</b> publishes it as a browsable page.
+Note: DBML uses <code>restrict</code> for Django's <code>PROTECT</code> — same intent, prevent deletion while referenced.</div>
+</div></section>
+
+<section id="how"><div class="sheet" style="--c:var(--blue)">
+<div class="sh"><span class="n">06</span><h2>How to finish and submit</h2><span class="m">do these in order</span></div>
+<div class="pad"><div class="grid">
+<div class="g"><h3>1 · Get the PDF (2 minutes)</h3><ol>
+<li>Press <b>Save as PDF</b> at the top of this page.</li>
+<li>Destination: <b>Save as PDF</b>. Layout: <b>Landscape</b>. Paper: <b>A4</b>.</li>
+<li>Turn <b>Background graphics ON</b> so the colours print.</li>
+<li>Each sheet lands on its own page. That is your wireframe document.</li></ol></div>
+<div class="g"><h3>2 · Get a second ERD (3 minutes)</h3><ol>
+<li>Go to <code>dbdiagram.io</code> → new diagram.</li>
+<li>Copy the DBML block above, paste it in the left panel.</li>
+<li>Drag tables into a tidy arrangement.</li>
+<li>Export → PNG or PDF. Submit alongside this document.</li></ol></div>
+<div class="g"><h3>3 · Personalise before submitting</h3><ol>
+<li>Search this file for <code>‹your name›</code> and <code>‹student ID›</code> and replace them.</li>
+<li>Confirm the course code and submission date on the cover.</li>
+<li>Check the print preview shows all 9 wireframe sheets.</li>
+<li>Save the file into your repo as <code>docs/design-pack.html</code>.</li></ol></div>
+<div class="g"><h3>4 · If a lecturer wants hand-drawn</h3><ul>
+<li>Import the exported PNG into <code>draw.io</code> or Excalidraw and trace over it — 20 minutes, not two days.</li>
+<li>Figma is worth doing <i>later</i> for the high-fidelity showcase UI, not for tonight's submission.</li>
+<li>Do not ask another AI model to invent the schema. It will hallucinate columns. Use it to <b>review</b> this one against your spec.</li></ul></div>
+<div class="g"><h3>What is in this document</h3><ul>
+<li>26-table ERD with keys, enums and app colour coding</li>
+<li>40 relations with cardinality and <code>on_delete</code> rules</li>
+<li>Application state machine with actor restrictions</li>
+<li>9 wireframe sheets: visitor, member, job seeker, employer, admin</li>
+<li>25-row access matrix · DBML export</li></ul></div>
+<div class="g"><h3>Design decisions worth stating in your viva</h3><ul>
+<li><b>Resume versions are immutable</b> — the application pins the exact file submitted.</li>
+<li><b>EXPIRED is derived</b> from the deadline, never stored — no scheduler needed.</li>
+<li><b>Admins moderate, never edit</b> another author's content.</li>
+<li><b>Suspension uses account_status</b>, not <code>is_active</code>, so the user can still sign in and see the appeal notice.</li>
+<li><b>Comment / Like use two nullable FKs + CHECK</b>, not a generic foreign key.</li></ul></div>
+</div></div></div></section>
+
+</main></body></html>

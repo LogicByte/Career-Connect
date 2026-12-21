@@ -9,6 +9,10 @@
 
 CareerConnect brings a member feed, article publishing, and a job board into one app. Visitors can browse articles and search jobs. Members can connect, publish and save articles, and apply to jobs. Employers manage companies, job listings, and applications through company workspaces.
 
+## Live demo
+
+Visit [CareerConnect on Render](https://careerconnect-web-lvqn.onrender.com/). The free web service may take a little while to respond after a period of inactivity while it starts up. The hosted demo does not include the local seed data or a pre-created administrator account.
+
 ## Screenshots
 
 ### Networking feed
@@ -135,19 +139,21 @@ DB_PORT=5432
 
 ### 5. Set up and run the app
 
+Apply the migrations, optionally load sample data into your local database, and start the development server:
+
 ```bash
 python manage.py migrate
 python seed_demo.py
 python manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The homepage shows featured articles and links to articles and jobs. The networking feed is at `/feed/`.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the homepage. The networking feed is at [http://127.0.0.1:8000/feed/](http://127.0.0.1:8000/feed/).
 
-`seed_demo.py` creates or refreshes demo records and writes sample images and PDFs into `media/`. It resets the seeded accounts to the shared demo password each time it runs. Use it only with a local, disposable database; never run it against shared or production data.
+`seed_demo.py` creates or refreshes demo records and writes sample images and PDFs into `media/`. It resets the seeded accounts to the shared demo password each time it runs. Run it only against a local, disposable database; never run it against shared or production data.
 
 ## Demo accounts
 
-All seeded accounts use the password `CareerConnectDemo123!`. These credentials are for local demonstrations only.
+These accounts are created in your local database only when you run `python seed_demo.py`. All seeded accounts use the password `CareerConnectDemo123!`. These credentials are for local demonstrations only and do not work on the hosted demo.
 
 | Email | Demo role |
 | --- | --- |
