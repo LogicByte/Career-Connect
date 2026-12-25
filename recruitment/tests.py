@@ -1,9 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from tempfile import TemporaryDirectory
 from threading import Barrier
 from unittest import skipUnless
 
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection, close_old_connections
 from django.test import Client, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
@@ -524,6 +526,9 @@ class RecruitmentTests(TestCase):
             apply_url,
             {
                 "resume": self.resume.pk,
+                "applicant_first_name": "Casey",
+                "applicant_last_name": "Taylor",
+                "applicant_email": "casey@example.test",
                 "cover_letter": "I am excited to apply.",
             },
             HTTP_HOST="localhost",
@@ -539,6 +544,9 @@ class RecruitmentTests(TestCase):
             applicant=self.applicant,
         )
         self.assertEqual(application.resume, self.resume)
+        self.assertEqual(application.applicant_first_name, "Casey")
+        self.assertEqual(application.applicant_last_name, "Taylor")
+        self.assertEqual(application.applicant_email, "casey@example.test")
         self.assertEqual(application.cover_letter, "I am excited to apply.")
 
         duplicate_response = self.client.post(
@@ -555,6 +563,157 @@ class RecruitmentTests(TestCase):
             1,
         )
 
+    def test_application_upload_saves_cv_and_identity_snapshot(self):
+        self.applicant.first_name = "Casey"
+        self.applicant.last_name = "Taylor"
+        self.applicant.save(update_fields=("first_name", "last_name"))
+        apply_url = reverse("recruitment:apply", args=[self.job.pk])
+
+        with TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                form_response = self.client.get(apply_url, HTTP_HOST="localhost")
+                self.assertEqual(
+                    form_response.context["form"]["applicant_first_name"].value(),
+                    "Casey",
+                )
+                self.assertEqual(
+                    form_response.context["form"]["applicant_last_name"].value(),
+                    "Taylor",
+                )
+                self.assertEqual(
+                    form_response.context["form"]["applicant_email"].value(),
+                    self.applicant.email,
+                )
+                response = self.client.post(
+                    apply_url,
+                    {
+                        "applicant_first_name": "Casey",
+                        "applicant_last_name": "Taylor",
+                        "applicant_email": "casey@example.test",
+                        "resume_file": SimpleUploadedFile(
+                            "casey-cv.pdf",
+                            b"%PDF-1.7\nResume content",
+                            content_type="application/pdf",
+                        ),
+                    },
+                    HTTP_HOST="localhost",
+                )
+                self.assertRedirects(
+                    response,
+                    reverse("recruitment:job_detail", args=[self.job.pk]),
+                    fetch_redirect_response=False,
+                )
+                application = JobApplication.objects.get(
+                    job=self.job,
+                    applicant=self.applicant,
+                )
+                self.assertEqual(application.resume.owner, self.applicant)
+                self.assertEqual(application.resume.label, "casey-cv")
+                with application.resume.file.open("rb") as uploaded_cv:
+                    self.assertEqual(uploaded_cv.read(), b"%PDF-1.7\nResume content")
+
+        self.applicant.first_name = "Changed"
+        self.applicant.save(update_fields=("first_name",))
+        application.refresh_from_db()
+        self.assertEqual(application.applicant_first_name, "Casey")
+
+    def test_application_rejects_non_pdf_upload(self):
+        invalid_files = (
+            (
+                SimpleUploadedFile(
+                    "not-a-cv.txt",
+                    b"not a PDF",
+                    content_type="text/plain",
+                ),
+                "Upload a PDF file.",
+            ),
+            (
+                SimpleUploadedFile(
+                    "not-a-real-cv.pdf",
+                    b"not a PDF",
+                    content_type="application/pdf",
+                ),
+                "The uploaded file is not a valid PDF.",
+            ),
+        )
+        for uploaded_file, expected_error in invalid_files:
+            with self.subTest(filename=uploaded_file.name):
+                response = self.client.post(
+                    reverse("recruitment:apply", args=[self.job.pk]),
+                    {
+                        "applicant_first_name": "Casey",
+                        "applicant_last_name": "Taylor",
+                        "applicant_email": "casey@example.test",
+                        "resume_file": uploaded_file,
+                    },
+                    HTTP_HOST="localhost",
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, expected_error)
+        self.assertFalse(
+            JobApplication.objects.filter(
+                job=self.job,
+                applicant=self.applicant,
+            ).exists()
+        )
+
+    def test_application_rejects_oversized_cv(self):
+        response = self.client.post(
+            reverse("recruitment:apply", args=[self.job.pk]),
+            {
+                "applicant_first_name": "Casey",
+                "applicant_last_name": "Taylor",
+                "applicant_email": "casey@example.test",
+                "resume_file": SimpleUploadedFile(
+                    "oversized-cv.pdf",
+                    b"%PDF-" + (b"x" * (5 * 1024 * 1024)),
+                    content_type="application/pdf",
+                ),
+            },
+            HTTP_HOST="localhost",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "CV files must be 5 MB or smaller.")
+        self.assertFalse(
+            JobApplication.objects.filter(
+                job=self.job,
+                applicant=self.applicant,
+            ).exists()
+        )
+
+    def test_profile_cv_upload_and_listing(self):
+        with TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                response = self.client.post(
+                    reverse("recruitment:resume_management"),
+                    {
+                        "label": "Profile CV",
+                        "file": SimpleUploadedFile(
+                            "profile-cv.pdf",
+                            b"%PDF-1.7\nProfile resume",
+                            content_type="application/pdf",
+                        ),
+                    },
+                    HTTP_HOST="localhost",
+                )
+                self.assertRedirects(
+                    response,
+                    reverse("recruitment:resume_management"),
+                    fetch_redirect_response=False,
+                )
+                resume = Resume.objects.get(
+                    owner=self.applicant,
+                    label="Profile CV",
+                )
+                self.assertEqual(resume.label, "Profile CV")
+                self.assertContains(
+                    self.client.get(
+                        reverse("recruitment:resume_management"),
+                        HTTP_HOST="localhost",
+                    ),
+                    "Profile CV",
+                )
+
     def test_application_rejects_another_users_resume_and_closed_jobs(self):
         another_resume = Resume.objects.create(
             owner=self.other_user,
@@ -564,7 +723,12 @@ class RecruitmentTests(TestCase):
         apply_url = reverse("recruitment:apply", args=[self.job.pk])
         response = self.client.post(
             apply_url,
-            {"resume": another_resume.pk},
+            {
+                "resume": another_resume.pk,
+                "applicant_first_name": "Casey",
+                "applicant_last_name": "Taylor",
+                "applicant_email": "casey@example.test",
+            },
             HTTP_HOST="localhost",
         )
         self.assertEqual(response.status_code, 200)
@@ -589,6 +753,109 @@ class RecruitmentTests(TestCase):
                 applicant=self.applicant,
             ).exists()
         )
+
+
+@override_settings(ALLOWED_HOSTS=["localhost"])
+class ResumeDownloadTests(TransactionTestCase):
+    def setUp(self):
+        user_model = get_user_model()
+        self.applicant = user_model.objects.create_user(
+            email="resume-applicant@example.test",
+            password="test-password",
+        )
+        self.other_user = user_model.objects.create_user(
+            email="resume-other@example.test",
+            password="test-password",
+        )
+        self.employer = user_model.objects.create_user(
+            email="resume-employer@example.test",
+            password="test-password",
+        )
+        self.company = Company.objects.create(
+            name="Resume Company",
+            slug="resume-company",
+        )
+        self.job = Job.objects.create(
+            company=self.company,
+            title="Resume Reviewer",
+            description="Review a resume.",
+            status=Job.Status.OPEN,
+            deadline=timezone.now() + timedelta(days=3),
+        )
+
+    def test_resume_downloads_are_limited_to_owner_and_relevant_recruiter(self):
+        resume_bytes = b"%PDF-1.7\nPrivate resume"
+        with TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                owner_client = Client()
+                owner_client.force_login(self.applicant)
+                response = owner_client.post(
+                    reverse("recruitment:resume_management"),
+                    {
+                        "label": "Private CV",
+                        "file": SimpleUploadedFile(
+                            "private-cv.pdf",
+                            resume_bytes,
+                            content_type="application/pdf",
+                        ),
+                    },
+                    HTTP_HOST="localhost",
+                )
+                self.assertEqual(response.status_code, 302)
+                resume = Resume.objects.get(owner=self.applicant)
+
+                CompanyMembership.objects.create(
+                    company=self.company,
+                    user=self.employer,
+                    role=CompanyMembership.Role.OWNER,
+                )
+                JobApplication.objects.create(
+                    job=self.job,
+                    applicant=self.applicant,
+                    resume=resume,
+                )
+                other_client = Client()
+                other_client.force_login(self.other_user)
+                employer_client = Client()
+                employer_client.force_login(self.employer)
+
+                self.assertEqual(
+                    other_client.get(
+                        reverse("recruitment:resume_download", args=[resume.pk]),
+                        HTTP_HOST="localhost",
+                    ).status_code,
+                    404,
+                )
+                self.assertEqual(
+                    other_client.get(
+                        reverse(
+                            "resume_media_download",
+                            kwargs={"stored_path": resume.file.name},
+                        ),
+                        HTTP_HOST="localhost",
+                    ).status_code,
+                    404,
+                )
+                owner_download = owner_client.get(
+                    reverse("recruitment:resume_download", args=[resume.pk]),
+                    HTTP_HOST="localhost",
+                )
+                employer_download = employer_client.get(
+                    reverse("recruitment:resume_download", args=[resume.pk]),
+                    HTTP_HOST="localhost",
+                )
+                self.assertEqual(owner_download.status_code, 200)
+                self.assertEqual(employer_download.status_code, 200)
+                self.assertEqual(
+                    b"".join(owner_download.streaming_content),
+                    resume_bytes,
+                )
+                self.assertEqual(
+                    b"".join(employer_download.streaming_content),
+                    resume_bytes,
+                )
+                owner_download.close()
+                employer_download.close()
 
 
 @skipUnless(connection.vendor == "postgresql", "Requires PostgreSQL row locking")
@@ -633,7 +900,12 @@ class ApplicationConcurrencyTests(TransactionTestCase):
             try:
                 return client.post(
                     url,
-                    {"resume": self.resume.pk},
+                    {
+                        "resume": self.resume.pk,
+                        "applicant_first_name": "Parallel",
+                        "applicant_last_name": "Applicant",
+                        "applicant_email": self.applicant.email,
+                    },
                     HTTP_HOST="localhost",
                 ).status_code
             finally:

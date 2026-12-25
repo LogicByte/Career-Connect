@@ -47,6 +47,8 @@
                 {% if user.is_authenticated and user.pk == profile_user.pk %}
                     <a class="btn btn-outline-secondary profile-edit-button"
                        href="{% url 'accounts:edit_profile' %}">Edit profile</a>
+                    <a class="btn btn-outline-primary profile-edit-button"
+                       href="{% url 'recruitment:resume_management' %}">Manage CVs</a>
                 {% endif %}
             </div>
         </article>

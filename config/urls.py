@@ -19,6 +19,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from articles.views import home_view
+from recruitment.views import resume_media_download_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,6 +31,11 @@ urlpatterns = [
         '',
         home_view,
         name='home',
+    ),
+    path(
+        'media/resumes/<path:stored_path>',
+        resume_media_download_view,
+        name='resume_media_download',
     ),
 ]
 

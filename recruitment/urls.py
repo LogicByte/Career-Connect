@@ -6,6 +6,12 @@ app_name = "recruitment"
 
 urlpatterns = [
     path("", views.job_list_view, name="job_list"),
+    path("resumes/", views.resume_management_view, name="resume_management"),
+    path(
+        "resumes/<int:pk>/download/",
+        views.resume_download_view,
+        name="resume_download",
+    ),
     path("companies/", views.company_directory_view, name="company_directory"),
     path(
         "companies/<slug:slug>/request/",

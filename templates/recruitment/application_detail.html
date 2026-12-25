@@ -32,9 +32,16 @@
                             <h2 class="h5 mb-1">
                                 <a class="job-title-link"
                                    href="{% url 'accounts:profile' username=application.applicant.email %}">
-                                    {{ application.applicant.profile.display_name|default:application.applicant.get_full_name|default:application.applicant.email }}
+                                    {% if application.applicant_first_name or application.applicant_last_name %}
+                                        {{ application.applicant_first_name }} {{ application.applicant_last_name }}
+                                    {% else %}
+                                        {{ application.applicant.profile.display_name|default:application.applicant.get_full_name|default:application.applicant.email }}
+                                    {% endif %}
                                 </a>
                             </h2>
+                            <p class="text-secondary mb-0">
+                                {{ application.applicant_email|default:application.applicant.email }}
+                            </p>
                             {% if application.applicant.profile.headline %}
                                 <p class="text-secondary mb-0">{{ application.applicant.profile.headline }}</p>
                             {% endif %}
@@ -46,8 +53,10 @@
                         <p class="text-secondary mb-0">{{ application.applicant.profile.bio }}</p>
                     {% endif %}
                     <hr class="my-4">
+                    <p class="small text-secondary">Application reference: #{{ application.pk }}</p>
                     <h3 class="h6">Submitted resume</h3>
-                    <a class="btn btn-outline-primary btn-sm" href="{{ application.resume.file.url }}" download>
+                    <a class="btn btn-outline-primary btn-sm"
+                       href="{% url 'recruitment:resume_download' application.resume.pk %}">
                         Download {{ application.resume.label }}
                     </a>
                 </article>

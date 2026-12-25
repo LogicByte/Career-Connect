@@ -3,6 +3,22 @@ from django.utils import timezone
 
 from .models import Company, CompanyMembership, Job, JobApplication, Resume
 
+MAX_RESUME_SIZE = 5 * 1024 * 1024
+
+
+def validate_resume_file(uploaded_file):
+    if uploaded_file.size > MAX_RESUME_SIZE:
+        raise forms.ValidationError("CV files must be 5 MB or smaller.")
+    if not uploaded_file.name.lower().endswith(".pdf"):
+        raise forms.ValidationError("Upload a PDF file.")
+
+    header = uploaded_file.read(1024)
+    uploaded_file.seek(0)
+    if b"%PDF-" not in header:
+        raise forms.ValidationError("The uploaded file is not a valid PDF.")
+
+    return uploaded_file
+
 
 class CompanyCreationForm(forms.ModelForm):
     class Meta:
@@ -83,9 +99,44 @@ class ApplicationStatusForm(forms.Form):
 
 
 class ApplicationForm(forms.ModelForm):
+    applicant_first_name = forms.CharField(
+        label="First name",
+        max_length=150,
+        widget=forms.TextInput(
+            attrs={"class": "form-control", "autocomplete": "given-name"}
+        ),
+    )
+    applicant_last_name = forms.CharField(
+        label="Last name",
+        max_length=150,
+        widget=forms.TextInput(
+            attrs={"class": "form-control", "autocomplete": "family-name"}
+        ),
+    )
+    applicant_email = forms.EmailField(
+        label="Email address",
+        widget=forms.EmailInput(
+            attrs={"class": "form-control", "autocomplete": "email"}
+        ),
+    )
+    resume_file = forms.FileField(
+        label="Upload a CV",
+        required=False,
+        validators=(validate_resume_file,),
+        widget=forms.ClearableFileInput(
+            attrs={"class": "form-control", "accept": ".pdf,application/pdf"}
+        ),
+    )
+
     class Meta:
         model = JobApplication
-        fields = ("resume", "cover_letter")
+        fields = (
+            "resume",
+            "applicant_first_name",
+            "applicant_last_name",
+            "applicant_email",
+            "cover_letter",
+        )
         widgets = {
             "resume": forms.Select(attrs={"class": "form-select"}),
             "cover_letter": forms.Textarea(
@@ -103,4 +154,49 @@ class ApplicationForm(forms.ModelForm):
         self.fields["resume"].queryset = Resume.objects.filter(
             owner=applicant
         ).order_by("-is_default", "label")
-        self.fields["resume"].empty_label = "Choose a saved resume"
+        self.fields["resume"].required = False
+        self.fields["resume"].empty_label = "Choose a saved CV"
+        self.fields["applicant_first_name"].initial = applicant.first_name
+        self.fields["applicant_last_name"].initial = applicant.last_name
+        self.fields["applicant_email"].initial = applicant.email
+
+    def clean(self):
+        cleaned_data = super().clean()
+        resume = cleaned_data.get("resume")
+        uploaded_file = cleaned_data.get("resume_file")
+        if resume and uploaded_file:
+            self.add_error(
+                "resume_file",
+                "Choose a saved CV or upload one, not both.",
+            )
+        elif (
+            not resume
+            and not uploaded_file
+            and not self.files.get("resume_file")
+        ):
+            self.add_error(
+                "resume",
+                "Choose a saved CV or upload a CV to continue.",
+            )
+        return cleaned_data
+
+
+class ResumeUploadForm(forms.Form):
+    label = forms.CharField(
+        label="CV label",
+        max_length=120,
+        required=False,
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-control",
+                "placeholder": "e.g. Software Engineer CV",
+            }
+        ),
+    )
+    file = forms.FileField(
+        label="CV file",
+        validators=(validate_resume_file,),
+        widget=forms.ClearableFileInput(
+            attrs={"class": "form-control", "accept": ".pdf,application/pdf"}
+        ),
+    )

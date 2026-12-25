@@ -1,9 +1,11 @@
+from pathlib import Path
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
-from django.http import Http404
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 from django.utils import timezone
@@ -15,6 +17,7 @@ from .forms import (
     CompanyCreationForm,
     CompanyMembershipRoleForm,
     JobForm,
+    ResumeUploadForm,
 )
 from .models import (
     ApplicationStatusHistory,
@@ -22,6 +25,7 @@ from .models import (
     CompanyMembership,
     Job,
     JobApplication,
+    Resume,
 )
 
 
@@ -155,15 +159,28 @@ def apply_view(request, job_id):
     form = ApplicationForm(
         request.user,
         request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
     )
     if request.method == "POST" and form.is_valid():
+        uploaded_resume = None
         try:
             with transaction.atomic():
                 application = form.save(commit=False)
                 application.job = job
                 application.applicant = request.user
+                uploaded_file = form.cleaned_data["resume_file"]
+                if uploaded_file:
+                    uploaded_resume = Resume(
+                        owner=request.user,
+                        file=uploaded_file,
+                        label=Path(uploaded_file.name).stem[:120] or "Uploaded CV",
+                    )
+                    uploaded_resume.save()
+                    application.resume = uploaded_resume
                 application.save()
         except IntegrityError:
+            if uploaded_resume is not None:
+                uploaded_resume.file.delete(save=False)
             existing_application = JobApplication.objects.filter(
                 job=job,
                 applicant=request.user,
@@ -194,9 +211,79 @@ def apply_view(request, job_id):
         {
             "job": job,
             "form": form,
-            "has_resumes": form.fields["resume"].queryset.exists(),
         },
     )
+
+
+@login_required
+def resume_management_view(request):
+    form = ResumeUploadForm(
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
+    )
+    if request.method == "POST" and form.is_valid():
+        uploaded_file = form.cleaned_data["file"]
+        label = form.cleaned_data["label"] or Path(uploaded_file.name).stem
+        Resume.objects.create(
+            owner=request.user,
+            file=uploaded_file,
+            label=label[:120] or "Uploaded CV",
+        )
+        messages.success(request, "Your CV has been saved.")
+        return redirect("recruitment:resume_management")
+
+    if request.method == "POST":
+        messages.error(request, "Please correct the errors below and try again.")
+
+    resumes = Resume.objects.filter(owner=request.user).order_by(
+        "-is_default", "label", "pk"
+    )
+    return render(
+        request,
+        "recruitment/resume_management.html",
+        {"form": form, "resumes": resumes},
+    )
+
+
+def _can_access_resume(user, resume):
+    if resume.owner_id == user.pk:
+        return True
+    return JobApplication.objects.filter(
+        resume=resume,
+        job__company__status=Company.Status.ACTIVE,
+        job__company__memberships__user=user,
+        job__company__memberships__status=CompanyMembership.Status.ACTIVE,
+        job__company__memberships__role__in=COMPANY_JOB_MANAGER_ROLES,
+    ).exists()
+
+
+def _resume_file_response(resume):
+    try:
+        file_handle = resume.file.open("rb")
+    except FileNotFoundError as error:
+        raise Http404("The requested CV file is unavailable.") from error
+    return FileResponse(
+        file_handle,
+        as_attachment=True,
+        filename=Path(resume.file.name).name,
+        content_type="application/pdf",
+    )
+
+
+@login_required
+def resume_download_view(request, pk):
+    resume = get_object_or_404(Resume, pk=pk)
+    if not _can_access_resume(request.user, resume):
+        raise Http404
+    return _resume_file_response(resume)
+
+
+@login_required
+def resume_media_download_view(request, stored_path):
+    resume = get_object_or_404(Resume, file=stored_path)
+    if not _can_access_resume(request.user, resume):
+        raise Http404
+    return _resume_file_response(resume)
 
 
 @login_required

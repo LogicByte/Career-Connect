@@ -53,15 +53,14 @@ Visit [CareerConnect on Render](https://careerconnect-web-lvqn.onrender.com/). T
 ### Recruitment
 
 - Search open jobs by title, company, location, or description.
-- Apply using a saved resume and an optional cover letter. Duplicate applications are prevented.
+- Apply with a saved CV or upload a PDF CV (up to 5 MB), and include an optional cover letter. Name and email are prefilled from the account and saved with the application; recruiters see an application reference, and duplicate applications are prevented.
+- Manage saved CVs from your profile. CV downloads are limited to the owner and authorized company recruiters reviewing an application.
 - Create a company or request to join an existing company. An Owner approves requests and manages membership roles.
 - Active Owners and Recruiters can create, edit, and close jobs and review applications.
 - Application status changes are recorded in a history.
 
 ### Current limitations
 
-- The app has no UI for uploading or managing resumes. Applicants can select resumes already associated with their account; demo resumes are created by the seed script.
-- Private resume downloads are not available in the UI.
 - Password reset and login rate limiting are not implemented.
 
 ## Technology
@@ -244,7 +243,7 @@ python manage.py collectstatic --noinput
 
 ## Security and deployment
 
-The app defaults to `DEBUG=False` and requires `DJANGO_SECRET_KEY`. The included Render configuration provides PostgreSQL and builds static assets before starting Gunicorn. Review the deployment environment, allowed hosts, HTTPS, secure cookies, email, and resume access before using the app with real users.
+The app defaults to `DEBUG=False` and requires `DJANGO_SECRET_KEY`. The included Render configuration provides PostgreSQL and builds static assets before starting Gunicorn. Review the deployment environment, allowed hosts, HTTPS, secure cookies, email, and resume access controls before using the app with real users.
 
 Before deploying, configure production environment variables and run:
 

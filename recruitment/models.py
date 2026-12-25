@@ -146,6 +146,9 @@ class JobApplication(models.Model):
         on_delete=models.PROTECT,
         related_name="applications",
     )
+    applicant_first_name = models.CharField(max_length=150, blank=True)
+    applicant_last_name = models.CharField(max_length=150, blank=True)
+    applicant_email = models.EmailField(blank=True)
     cover_letter = models.TextField(max_length=5000, blank=True)
     status = models.CharField(
         max_length=14,

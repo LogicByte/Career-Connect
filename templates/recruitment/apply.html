@@ -20,27 +20,44 @@
                 <span>You cannot edit a submitted application. Withdraw instead.</span>
             </div>
 
-            {% if not has_resumes %}
-                <div class="alert alert-warning" role="alert">
-                    You do not have a saved resume yet. Add a resume to your account before applying.
-                </div>
-            {% endif %}
-
             {% if form.non_field_errors %}
                 <div class="alert alert-danger" role="alert">
                     {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
                 </div>
             {% endif %}
 
-            <form method="post" novalidate>
+            <form method="post" enctype="multipart/form-data" novalidate>
                 {% csrf_token %}
+                <h2 class="h5">Your details</h2>
+                <p class="form-text">Confirm the details attached to this application. You can correct them for this submission.</p>
+                <div class="row">
+                    {% for field in form %}
+                        {% if field.name == "applicant_first_name" or field.name == "applicant_last_name" or field.name == "applicant_email" %}
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% for error in field.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
                 <div class="mb-4">
-                    <label class="form-label" for="{{ form.resume.id_for_label }}">Choose a resume</label>
+                    <label class="form-label" for="{{ form.resume.id_for_label }}">Choose a saved CV <span class="optional-label">Optional</span></label>
                     {{ form.resume }}
                     {% for error in form.resume.errors %}
                         <div class="invalid-feedback d-block">{{ error }}</div>
                     {% endfor %}
-                    <div class="form-text">Only resumes saved to your account are available here.</div>
+                    <div class="form-text">Only CVs saved to your account are available here.</div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="{{ form.resume_file.id_for_label }}">Or upload a CV</label>
+                    {{ form.resume_file }}
+                    {% for error in form.resume_file.errors %}
+                        <div class="invalid-feedback d-block">{{ error }}</div>
+                    {% endfor %}
+                    <div class="form-text">PDF only, up to 5 MB. Your uploaded CV will be saved to your account.</div>
                 </div>
                 <div class="mb-4">
                     <label class="form-label" for="{{ form.cover_letter.id_for_label }}">Cover letter <span class="optional-label">Optional</span></label>
@@ -52,7 +69,7 @@
                 </div>
                 <div class="form-action-row">
                     <a class="btn btn-light" href="{% url 'recruitment:job_detail' job.pk %}">Cancel</a>
-                    <button class="btn btn-primary" type="submit" {% if not has_resumes %}disabled{% endif %}>
+                    <button class="btn btn-primary" type="submit">
                         Submit application
                     </button>
                 </div>
